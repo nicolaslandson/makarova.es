@@ -1,2 +1,6 @@
 data/telegram/embeds/
 scripts/_embeds/
+scripts/__pycache__/
+__pycache__/
+*.pyc
+data/telegram/*.txt

@@ -1,7 +1,3361 @@
 [
   {
-    "id": 500,
+    "id": 1,
     "ids": [
+      1
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": ""
+  },
+  {
+    "id": 2,
+    "ids": [
+      2
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": ""
+  },
+  {
+    "id": 3,
+    "ids": [
+      3
+    ],
+    "score": 0,
+    "educational": true,
+    "reasons": [
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola ☀️¿A que no sabes que nos queda la mitad de julio? (не Иглесиаса конечно, но все же😅) и захотелось упорядочить разницу между:\nMitad 🆚Me"
+  },
+  {
+    "id": 4,
+    "ids": [
+      4
+    ],
+    "score": 0,
+    "educational": true,
+    "reasons": [
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola 👋теперь пришел черед MEDIO\nMedio будем рассматривать как прилагательное, которое меняется по родам и числам, так что не забываем о conc"
+  },
+  {
+    "id": 5,
+    "ids": [
+      5
+    ],
+    "score": 0,
+    "educational": true,
+    "reasons": [
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "4️⃣a medio + infinitivo - наполовину закончить или не доделать что-либо\nEjemplos:\n1) levantarse de la mesa a medio comer (не доев)\n2) dejar "
+  },
+  {
+    "id": 6,
+    "ids": [
+      6
+    ],
+    "score": 0,
+    "educational": true,
+    "reasons": [
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola👋 ¿A que no sabes que mediodía no es lo mismo que medio día?\nВ чем же разница🧐\n👉🕛 mediodía - полдень (тот который в 12:00), пишется слит"
+  },
+  {
+    "id": 7,
+    "ids": [
+      7
+    ],
+    "score": 3,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola🪭¿A que no sabes qué significa ser un bocazas?\nUn bocazas происходит от слова \"boca\" (рот) и переводится как \"болтун\". Используется в ра"
+  },
+  {
+    "id": 8,
+    "ids": [
+      8
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": "Hola🗣¿A que no sabes qué significa tirar de la lengua?👅"
+  },
+  {
+    "id": 9,
+    "ids": [
+      9
+    ],
+    "score": 3,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "В продолжении темы про секреты и язык👅 попалось интересное выражение:\nJimena, que no me tires de la lengua, que te lо cuento\nХимена, не тяни"
+  },
+  {
+    "id": 10,
+    "ids": [
+      10
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola 🌎¿A que no sabes que es posible visitar cualquier ciudad sin rascarse el bolsillo?💰🫰\nПутешествия сейчас стали очень дорогим удовольстви"
+  },
+  {
+    "id": 11,
+    "ids": [
+      11
+    ],
+    "score": 3,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola a todos y feliz vuelta a clases🥳 С Днем знаний!\nAquí va un pequeño fragmento de la serie española HIT - donde un profe trata de enseñar"
+  },
+  {
+    "id": 12,
+    "ids": [
+      12
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков",
+      "дневниковый пост, не учебная заметка"
+    ],
+    "preview": "Hola a todos y feliz vuelta a clases🥳 С Днем знаний! Aquí va un pequeño fragmento de la serie española HIT - donde un profe trata de enseñar"
+  },
+  {
+    "id": 13,
+    "ids": [
+      13
+    ],
+    "score": 0,
+    "educational": true,
+    "reasons": [
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola ☀️¿A que no sabes por qué en España cenan tan tarde?🧐\nВсе мы знаем про нестандартное испанское расписание приемов пищи.⏰ Когда приезжае"
+  },
+  {
+    "id": 14,
+    "ids": [
+      14
+    ],
+    "score": 0,
+    "educational": true,
+    "reasons": [
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola 🪭¿A que no sabes qué significa \"ser de + infinitivo\"?\n\nSer de + infinitivo significa ser partidario de algo y expresa preferencias.\n👉Я "
+  },
+  {
+    "id": 15,
+    "ids": [
+      15
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "Hola 🇪🇸¿A que no sabes que es difícil alquilar un piso en España y no morir en el intento?🏡\nКак же сложно снять квартиру в Испании!\nРешила п"
+  },
+  {
+    "id": 16,
+    "ids": [
+      16
+    ],
+    "score": 5,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "испанское слово с пояснением",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola🇪🇸¿A que no sabes que hoy es el día de la Hispanidad?\n\nEl 12 de octubre de 1492 sería el día en el que Cristóbal Colón, en una travesía "
+  },
+  {
+    "id": 17,
+    "ids": [
+      17
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "Возвращаясь к теме съема жилья в Испании (el alquiler), гарантии могут быть такие:\n✅поручитель (avalista), который в случае неуплаты платит "
+  },
+  {
+    "id": 18,
+    "ids": [
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola🧐¿A que no sabes cómo se llama el objeto que ves en las fotos?\nЧто же это за штука такая?\nГуляя по центру Севильи (el casco antiguo), мо"
+  },
+  {
+    "id": 23,
+    "ids": [
+      23
+    ],
+    "score": 2,
+    "educational": false,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков"
+    ],
+    "preview": "Hola🎬¿A que no sabes qué ponen en el cine?\nЧто показывают в кино в Испании?\n18 октября вышел в прокат (se estrenó) первый англоязычный фильм"
+  },
+  {
+    "id": 24,
+    "ids": [
+      24,
+      25
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "Un mes en Sevilla🙈\nМесяц в Севилье!\nВот и прошел первый месяц, как я приехала в Испанию! Столько всего произошло!\n✔поиск квартиры ( вот тут "
+  },
+  {
+    "id": 26,
+    "ids": [
+      26
+    ],
+    "score": 0,
+    "educational": true,
+    "reasons": [
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola🤤¿a que no sabes qué son las moscovitas?\nВот такие вот печеньки из шоколада и миндаля называются \"москвички\"😄🍪\nУже не раз встречаю это н"
+  },
+  {
+    "id": 27,
+    "ids": [
+      27
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "Hola☔️¿A que no sabes que en España no siempre hace calor?\nНичто не вечно, как и хорошая погода! В Севилье уже подкрадывается осень (в полно"
+  },
+  {
+    "id": 28,
+    "ids": [
+      28,
+      29,
+      30,
+      31
+    ],
+    "score": 0,
+    "educational": true,
+    "reasons": [
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola🇪🇸 ¿A que no sabes que Córdoba es la ciudad de 3 culturas?\nВ прошлые выходные удалось съездить в Кордобу - город, где удивительным образ"
+  },
+  {
+    "id": 32,
+    "ids": [
+      32
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "А вот вам название одного из местных баров🍻\nТолько вот слова поменяли местами🤯\nКак должно быть правильно? Ваши варианты👇"
+  },
+  {
+    "id": 33,
+    "ids": [
+      33
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": ""
+  },
+  {
+    "id": 34,
+    "ids": [
+      34
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": ""
+  },
+  {
+    "id": 35,
+    "ids": [
+      35
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "А вот вам название одного из местных баров🍻\nТолько вот слова поменяли местами🤯\nКак должно быть правильно? Ваши варианты👇"
+  },
+  {
+    "id": 36,
+    "ids": [
+      36,
+      37,
+      38,
+      39
+    ],
+    "score": 0,
+    "educational": true,
+    "reasons": [
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola👋¿A que no sabes que Sevilla es la ciudad con mayor cantidad de naranjos del mundo?🍊\nВ Севилье самое большое число апельсиновых деревьев"
+  },
+  {
+    "id": 40,
+    "ids": [
+      40
+    ],
+    "score": 5,
+    "educational": true,
+    "reasons": [
+      "испанское слово с пояснением",
+      "культурное пояснение",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola🏓 ¿A qué no sabes que el pádel es el segundo deporte más popular en España después del fútbol?\nТрадиционно на вопрос \"какой самый популя"
+  },
+  {
+    "id": 41,
+    "ids": [
+      41,
+      42,
+      43
+    ],
+    "score": 2,
+    "educational": false,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков"
+    ],
+    "preview": "Hola🎄 ¿A que no sabes que ayer se celebró el encendido del alumbrado navideño en Sevilla?\n30 ноября зажгли новогоднее освещение на улицах в "
+  },
+  {
+    "id": 44,
+    "ids": [
+      44
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "Немного жизненной философии от испанцев!\nSi la vida te da limones🍋\nЕсли жизнь преподносит лимоны, то...\nКак бы продолжили?"
+  },
+  {
+    "id": 45,
+    "ids": [
+      45,
+      46
+    ],
+    "score": 5,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "испанское слово с пояснением",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola🍋 Немного позитива в этот для кого-то рабочий или нерабочий понедельник.\n\nОтвет на предыдущий пост про поговорку (refrán), которую доста"
+  },
+  {
+    "id": 47,
+    "ids": [
+      47,
+      48
+    ],
+    "score": 5,
+    "educational": false,
+    "reasons": [
+      "обучающие маркеры",
+      "испанское слово с пояснением",
+      "дневниковый пост, не учебная заметка"
+    ],
+    "preview": "Hola📚¿A qué no sabes que ya se ha estrenado la miniserie \"Cien años de soledad\"?\nЯ, как любитель магического реализма, не могу не поделиться"
+  },
+  {
+    "id": 49,
+    "ids": [
+      49
+    ],
+    "score": 3,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola🎄¿A qué no sabes que falta poco para Navidad?\nСовсем чуть-чуть осталось до Рождества, и сегодня уже последний день учебы перед каникулам"
+  },
+  {
+    "id": 50,
+    "ids": [
+      50
+    ],
+    "score": 4,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "культурное пояснение",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola🎰 ¿Para qué aprender los números en español?\nPara saber cuánto te ha tocado en la lotería😆\nУчить цифры на испанском не всем нравится - о"
+  },
+  {
+    "id": 51,
+    "ids": [
+      51
+    ],
+    "score": 0,
+    "educational": true,
+    "reasons": [
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola🎄¿A que no sabes que hoy es Nochebuena?\nСегодня в Испании Рождество, которое помимо Navidad называется Nochebuena.\nНу и какое же Рождест"
+  },
+  {
+    "id": 52,
+    "ids": [
+      52
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "культурное пояснение",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Давайте заглянем на этот праздник живота и посмотрим на 12 вещей, без которых не обходится Рождество по версии каталога из Меркадоны🤤:\n1) Uv"
+  },
+  {
+    "id": 53,
+    "ids": [
+      53
+    ],
+    "score": 0,
+    "educational": true,
+    "reasons": [
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Продолжаем смотреть каталог меркадоны👉\n7) Solomillo de cerdo - свиная вырезка\n8) Ribera del Duero - красное вино Рибера-дель-Дуэро\n9) Jamón "
+  },
+  {
+    "id": 54,
+    "ids": [
+      54
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "Чтобы купили из каталога на праздники?"
+  },
+  {
+    "id": 55,
+    "ids": [
+      55,
+      56,
+      57,
+      58
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "культурное пояснение",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola🎄¿A qué no sabes que falta poco para el Año Nuevo?\nДо Нового Года осталось совсем чуть-чуть!🥳\nВ Испании традиционно Рождеству придают бо"
+  },
+  {
+    "id": 59,
+    "ids": [
+      59,
+      60,
+      61,
+      62
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "культурное пояснение",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola👑¿A qué no sabes que el 6 de enero es el día de Reyes Magos?\n6 января в Испании отмечают день магических королей или волхвов🤴\nПо традици"
+  },
+  {
+    "id": 63,
+    "ids": [
+      63
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "Hola2️⃣0️⃣2️⃣5️⃣ ¿A qué no sabes que dice está frase?\nГуляя по улицам Севильи, можно увидеть вот такие надписи на домах. Вроде бы испанский,"
+  },
+  {
+    "id": 64,
+    "ids": [
+      64,
+      65,
+      66,
+      67
+    ],
+    "score": 0,
+    "educational": true,
+    "reasons": [
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola⛰¿A que no sabes que la garganta no solo se traduce como \"горло\"?\nКак оказалось, это еще и ущелье!\nValle estrecho y profundo, de paredes"
+  },
+  {
+    "id": 68,
+    "ids": [
+      68
+    ],
+    "score": 6,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "испанское слово с пояснением",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola💛¿A que no sabes que no solo podemos encajar la llave en la cerradura, sino también encajamos en la sociedad?\nСегодня поговорим про глаг"
+  },
+  {
+    "id": 69,
+    "ids": [
+      69
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola❤️¿A que no sabes que puedes aprender español con amor?🫰\nСегодня в día de San Valentín хочу поделиться ресурсом для изучения испанского "
+  },
+  {
+    "id": 70,
+    "ids": [
+      70
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": "¡Feliz 28F!"
+  },
+  {
+    "id": 71,
+    "ids": [
+      71
+    ],
+    "score": 2,
+    "educational": false,
+    "reasons": [
+      "культурное пояснение",
+      "мало обучающих признаков"
+    ],
+    "preview": "Hola💚🤍💚¿A qué no sabes que hoy el 28 de febrero se celebra el sía de Andalucía?\nСегодня день Андалусии🎉\nВ лучших испанских традициях -все за"
+  },
+  {
+    "id": 72,
+    "ids": [
+      72
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": "Marzo en Sevilla⛈"
+  },
+  {
+    "id": 73,
+    "ids": [
+      73
+    ],
+    "score": 0,
+    "educational": true,
+    "reasons": [
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola☔️ ¿A que no sabes que este marzo ha sido uno de los más lluviosos en España?\nМарт выдался очень дождливым во всей Испании. Словом месяц"
+  },
+  {
+    "id": 78,
+    "ids": [
+      78,
+      79,
+      80
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola☀️¿A que no sabes que los españoles tienden la ropa en la azotea?🧺\nСегодня поговорим про важность крыши, или azotea, в испанских домах. "
+  },
+  {
+    "id": 81,
+    "ids": [
+      81
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "Прежде чем зайти в дом, проверим знания по нумерации испанских квартир🏠\nНа фото типичный домофон - videoportero o telefonillo\nВнимание вопро"
+  },
+  {
+    "id": 82,
+    "ids": [
+      82
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "Как расшифровать BJ?"
+  },
+  {
+    "id": 83,
+    "ids": [
+      83,
+      84
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola🏠 ¿A qué no sabes qué significan BJ, IZQ, DCHA?🤯\nПравильным ответом к предыдущей картинке было слово bajo - что означает первый этаж по-"
+  },
+  {
+    "id": 85,
+    "ids": [
+      85,
+      86,
+      87,
+      88,
+      89,
+      90
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "Hola☕️¿A que no sabes cómo son las casas del casco antiguo de Sevilla?\nКакие же дома можно увидеть в историческом центре Севильи?\nКогда перв"
+  },
+  {
+    "id": 92,
+    "ids": [
+      92
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "Casa❣️No cabe duda. Ésta es mi casa\naquí sucedo, aquí\nme engaño inmensamente.\nÉsta es mi casa detenida en el tiempo."
+  },
+  {
+    "id": 93,
+    "ids": [
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100
+    ],
+    "score": 0,
+    "educational": true,
+    "reasons": [
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola desde Jerez de la Frontera🍷💃¿A que no sabes por qué es famosa esta ciudad?\n\nСамо название Jerez говорит о том, что город известен своим"
+  },
+  {
+    "id": 101,
+    "ids": [
+      101,
+      102,
+      103,
+      104,
+      105
+    ],
+    "score": 0,
+    "educational": true,
+    "reasons": [
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola☦️¿A que no sabes que la Semana Santa está a la vuelta de la esquina?\nСтрастная неделя уже не за горами! Севилья полным ходом готовится "
+  },
+  {
+    "id": 106,
+    "ids": [
+      106
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "Какую фигурку назорея купили бы?"
+  },
+  {
+    "id": 107,
+    "ids": [
+      107,
+      108,
+      109,
+      110,
+      111
+    ],
+    "score": 0,
+    "educational": true,
+    "reasons": [
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola☦️¿A que no sabes que hoy es Domingo de Ramos🌿?\nСегодня первый день Страстной недели - Вербное воскресенье или Domingo de ramos🌿\nВ этом "
+  },
+  {
+    "id": 112,
+    "ids": [
+      112,
+      113,
+      114,
+      115
+    ],
+    "score": 0,
+    "educational": true,
+    "reasons": [
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola☦️ ¿A que no sabes cuánto cuesta ver la Semana Santa desde la primera fila?\nСтрастная неделя в разгаре! Толпы людей собираются за много "
+  },
+  {
+    "id": 116,
+    "ids": [
+      116,
+      117,
+      118,
+      119,
+      120,
+      121
+    ],
+    "score": 0,
+    "educational": true,
+    "reasons": [
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola☦️ ¿A que no sabes cómo se visten las mujeres el Jueves Santo?🖤\nСегодня Великий Четверг, а значит Страстная неделя достигает своего апог"
+  },
+  {
+    "id": 122,
+    "ids": [
+      122,
+      123,
+      124,
+      125
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "Semana Santa desde la primera fila. Parte 1.\nОчень хочется написать впечатления о\n ☦️Страстной неделе☦, так как:\n❗️это был первый раз, как я"
+  },
+  {
+    "id": 126,
+    "ids": [
+      126
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "Удалось ли мне посмотреть процессию из дома?"
+  },
+  {
+    "id": 127,
+    "ids": [
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133
+    ],
+    "score": 2,
+    "educational": false,
+    "reasons": [
+      "культурное пояснение",
+      "мало обучающих признаков"
+    ],
+    "preview": "Semana Santa desde la primera fila. Parte 2.\n\nИтак, я остановилась на том, что очень хотелось посмотреть процессию (ну хотя бы одну🥹) прямо "
+  },
+  {
+    "id": 134,
+    "ids": [
+      134,
+      135,
+      136
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "культурное пояснение",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola🤍 ¿A que no sabes que Andalucía es famosa por sus pueblos blancos?\n❔\nОчень давно хотела написать про очаровательные белые городки или pu"
+  },
+  {
+    "id": 137,
+    "ids": [
+      137
+    ],
+    "score": 6,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "испанское слово с пояснением",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola☕️ ¿A que no sabes que \"leche\" no solo es \"молоко\"?\nУже всем запомнившаяся фраза для заказа кофе по-испански⤵️\nUn café con leche, por fa"
+  },
+  {
+    "id": 138,
+    "ids": [
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "культурное пояснение",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "🪭Hola🪭¿A que no sabes que ya huele a... FERIA💃\nВот и наступил долгожданный праздник в Севилье - Feria de Abril, которая в этом году в мае, п"
+  },
+  {
+    "id": 146,
+    "ids": [
+      146
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": "El alumbrado🤩"
+  },
+  {
+    "id": 147,
+    "ids": [
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "культурное пояснение",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "🎪¡Vámonos pa la feria, cariño mío!🎪\nКак гласит строчка из одной sevillana: \"А пойдем на ярмарку, дорогая моя!\"\n\nИ мы с вами заглянем в el Re"
+  },
+  {
+    "id": 156,
+    "ids": [
+      156
+    ],
+    "score": 2,
+    "educational": false,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков"
+    ],
+    "preview": "Hola☀️¿A que no sabes que hay que aprovechar el finde al máximo?💃🍹🧘‍♀️🚴🏖🏄‍♂️🏊‍♂️\nПриближаются выходные - и это как маленькая жизнь! Столько "
+  },
+  {
+    "id": 157,
+    "ids": [
+      157
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": ""
+  },
+  {
+    "id": 158,
+    "ids": [
+      158
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "No tarda - это какое время ожидания?⏰"
+  },
+  {
+    "id": 159,
+    "ids": [
+      159
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola⏰¿A que no sabes que si un español te dice \"no tardo\", puede ser 5 minutos o media hora o mucho más?🕙\nВ продолжение темы с выражением \"n"
+  },
+  {
+    "id": 160,
+    "ids": [
+      160,
+      161,
+      162,
+      163,
+      164,
+      165,
+      166,
+      167,
+      168,
+      169
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola desde la capital de España - Madrid🇪🇸\n\nПомню как-то на олимпиаде школьников по испанскому языку был вопрос про то, как называют Мадрид:"
+  },
+  {
+    "id": 170,
+    "ids": [
+      170
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "Hola☀️¿A que  no sabes que ya ha llegado el calor a Sevilla?🔥\n\nФото с температурой в 30 градусов было сделано в 10 утра, так как днем выходи"
+  },
+  {
+    "id": 171,
+    "ids": [
+      171
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": ""
+  },
+  {
+    "id": 172,
+    "ids": [
+      172
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿Qué enfría la casa en verano?"
+  },
+  {
+    "id": 173,
+    "ids": [
+      173
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": ""
+  },
+  {
+    "id": 174,
+    "ids": [
+      174
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿Qué te pones en la piel para protegerte del sol?"
+  },
+  {
+    "id": 175,
+    "ids": [
+      175
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿Qué se recomienda beber cuando hace mucho calor?💦"
+  },
+  {
+    "id": 176,
+    "ids": [
+      176
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿Qué te pones en la cabeza para protegerte del sol?"
+  },
+  {
+    "id": 177,
+    "ids": [
+      177
+    ],
+    "score": 3,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola✈️ ¿A que no sabes qué significa \"vivir a caballo entre X e Y?\n\n Выражение \"vivir a caballo entre X e Y\" означает жить на два города/ на"
+  },
+  {
+    "id": 178,
+    "ids": [
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186
+    ],
+    "score": 3,
+    "educational": true,
+    "reasons": [
+      "испанское слово с пояснением",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola 🪭¿A que no sabes que el finde se celebró la Romería del Rocío?🥂🧑‍🌾⛪️🙏\n\nИз всех весенних праздников - Semana Santa, Feria, Romería del R"
+  },
+  {
+    "id": 187,
+    "ids": [
+      187
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "Hey there 🇺🇸¿A que no sabes que aparte del español sigo aprendiendo inglés?\n\nСегодня хочу порекомендовать канал своей замечательной подруги "
+  },
+  {
+    "id": 188,
+    "ids": [
+      188,
+      189
+    ],
+    "score": 3,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Hola🎶¿A que no sabes que si no puedes ir a la playa, que la playa venga a ti?🏖🌊☀️\n\nLlega el calor y el momento de tostarse al sol con un moj"
+  },
+  {
+    "id": 190,
+    "ids": [
+      190
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿Cuál de estas canciones te gusta?🎶"
+  },
+  {
+    "id": 191,
+    "ids": [
+      191,
+      192
+    ],
+    "score": 2,
+    "educational": false,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков"
+    ],
+    "preview": "👋 ¿A que no sabes que el viernes me gradué de la Universidad de Sevilla?📚\n\nВот и подошёл к концу год в магистратуре по преподаванию испанско"
+  },
+  {
+    "id": 193,
+    "ids": [
+      193,
+      194,
+      195,
+      196
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "👋 ¿A que no sabes que en España está prohibido trabajar con el ordenador en algunas cafeterías?😥👩‍💻\n\nНу кто из работающих из дома не любит с"
+  },
+  {
+    "id": 197,
+    "ids": [
+      197
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": ""
+  },
+  {
+    "id": 198,
+    "ids": [
+      198
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 ¿A que no sabes cómo continúa el refrán \"A quien madruga, ....\" ?⏰☀️\n\nЭта поговорка уже стара, как мир, но все так же актуальна.\nОсобенно "
+  },
+  {
+    "id": 199,
+    "ids": [
+      199
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿Qué frase eliges?"
+  },
+  {
+    "id": 200,
+    "ids": [
+      200
+    ],
+    "score": 4,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "культурное пояснение",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 ¿A que no sabes qué etapas tiene la adaptación en nuevo país?🧳✈️🌍\n\nПри переезде из одной страны в другу каждый проходит свой путь. Как гов"
+  },
+  {
+    "id": 201,
+    "ids": [
+      201
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "👋¿A que no sabes que parte de la serie \"Juego de Tronos\" se filmó en el castillo Almodóvar del Río?🏰\n\nСегодня предлагаю прогуляться по замку"
+  },
+  {
+    "id": 202,
+    "ids": [
+      202,
+      203
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": "Прочитайте внимательно и поехали⬇️"
+  },
+  {
+    "id": 204,
+    "ids": [
+      204
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "Что поставили в замок?"
+  },
+  {
+    "id": 205,
+    "ids": [
+      205
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "Сколько заплатили согласно первой и второй расписке?"
+  },
+  {
+    "id": 206,
+    "ids": [
+      206
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "Как пишется сейчас \"Я получил\"?"
+  },
+  {
+    "id": 207,
+    "ids": [
+      207
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "Как пишется сейчас \"количество\"?"
+  },
+  {
+    "id": 208,
+    "ids": [
+      208
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "Hola a todos👋 Una pregunta: ¿Qué os cuento? Что вам рассказать?"
+  },
+  {
+    "id": 209,
+    "ids": [
+      209
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": ""
+  },
+  {
+    "id": 210,
+    "ids": [
+      210
+    ],
+    "score": 3,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Вот тот самый слоган, который меня вдохновляет каждый день:\n\nNada más y nada menos que nadar.\nНичего лишнего - только плавание.\n\nЗаметили иг"
+  },
+  {
+    "id": 211,
+    "ids": [
+      211,
+      212,
+      213,
+      214
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 ¿A que no sabes que puedes aprender español en el gimnasio?💪🏆🎯\n\nВдогонку к предыдущему посту про бассейн и плавание, хочу поделиться интер"
+  },
+  {
+    "id": 215,
+    "ids": [
+      215
+    ],
+    "score": 2,
+    "educational": false,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков"
+    ],
+    "preview": "👋 ¿A que no sabes que este canal acaba de cumplir 1 año? 🥳\n\nСегодня 1 год моему каналу ¿A que no sabes...?🎉1️⃣\nИ это отличный повод познаком"
+  },
+  {
+    "id": 216,
+    "ids": [
+      216
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "Постаралась некоторые посложнее сделать пункты😎\nПоехали🚀\nЗадаем вопросы, связанные со словами на картинке - можно на русском, английском, ис"
+  },
+  {
+    "id": 217,
+    "ids": [
+      217
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": ""
+  },
+  {
+    "id": 218,
+    "ids": [
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "🩵Un pedacito de paraíso: Nerja 🩵\n\nSus acantilados escarpados, sus calas con aguas cristalinas y sus rincones recónditos siempre me dejan sin"
+  },
+  {
+    "id": 225,
+    "ids": [
+      225
+    ],
+    "score": 6,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "испанское слово с пояснением",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 ¿A que no sabes cómo es el verano español?🏖☀️❤️\n\nКак говорится - \"Лето - это маленькая жизнь!\"\nВ продолжение красивых видов из Нерхи предл"
+  },
+  {
+    "id": 226,
+    "ids": [
+      226
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿Qué fiesta española vemos en este fragmento?"
+  },
+  {
+    "id": 227,
+    "ids": [
+      227
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿Qué palabra falta en este diálogo? - ¿Qué haremos este verano?- ¿Cómo que qué haremos? - Haremos 1 ___ ."
+  },
+  {
+    "id": 228,
+    "ids": [
+      228
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "Lo 🅰️🅰️🅰️🅰️🅰️ de siempre. Parte 2🏖☀️❤️\n\nПродолжаем наслаждаться испанским летом и тренируем аудирование📣\n🎥Смотрим отрывок и отвечаем⬇️"
+  },
+  {
+    "id": 229,
+    "ids": [
+      229
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "En esta parte los chicos alquilan la misma ________ con la misma __________, pero sin ______________"
+  },
+  {
+    "id": 230,
+    "ids": [
+      230
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "En verano nadie se libra de ________________"
+  },
+  {
+    "id": 231,
+    "ids": [
+      231
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "Lo 🅰️🅰️🅰️🅰️🅰️ de siempre. Parte 3🏖❤️\n\nПродолжаем наслаждаться испанским летом и тренируем аудирование📣\n🎥Смотрим отрывок и отвечаем⬇️"
+  },
+  {
+    "id": 232,
+    "ids": [
+      232
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿Cómo se llama el tiempo que las personas pasan hablando después de comer, cuando siguen sentadas en la mesa."
+  },
+  {
+    "id": 233,
+    "ids": [
+      233
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿A dónde van los chicos en esta parte?"
+  },
+  {
+    "id": 234,
+    "ids": [
+      234
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿Qué pide Tomás en el bar?"
+  },
+  {
+    "id": 235,
+    "ids": [
+      235
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "Lo 🅰️🅰️🅰️🅰️🅰️ de siempre. La última parte 🏖❤️\n\nВот и подходит к концу мини-марафон про испанское лето☀️\n🎥Смотрим последний отрывок и отвечае"
+  },
+  {
+    "id": 236,
+    "ids": [
+      236
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿Qué deseo piden los chicos al final?"
+  },
+  {
+    "id": 237,
+    "ids": [
+      237
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿Cómo contestarías tú la pregunta del vídeo?: ¿Tú crees que podrías vivir así todo el año?"
+  },
+  {
+    "id": 238,
+    "ids": [
+      238
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "¿Puedes resolver el crucigrama del vídeo? ¿Qué palabra es? ❓\nIdéntico.\nExactamente igual.\nCinco letras.\n\nEscribe la respuesta en los comenta"
+  },
+  {
+    "id": 239,
+    "ids": [
+      239,
+      240
+    ],
+    "score": 3,
+    "educational": false,
+    "reasons": [
+      "обучающие маркеры"
+    ],
+    "preview": "Lo 🅰️🅰️🅰️🅰️🅰️ de siempre🏖☀️❤️\n\nВсе части мини марафона по рекламе Estrella Damm✍️\n\n🌱Parte 1 (https://t.me/spainprof/225)\n🌱Parte 2 (https://t"
+  },
+  {
+    "id": 241,
+    "ids": [
+      241
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": ""
+  },
+  {
+    "id": 242,
+    "ids": [
+      242
+    ],
+    "score": 3,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 ¿A que no sabes que las ciudades también hablan?👄\n\n🥰Я очень люблю исследовать новые города - каждый из них, как правило, со своим характер"
+  },
+  {
+    "id": 243,
+    "ids": [
+      243,
+      244
+    ],
+    "score": 4,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 ¿A que no sabes que el verano es el mejor momento para leer por placer?📖\n\nКогда как не летом почитать что-то для удовольствия - поделюсь с"
+  },
+  {
+    "id": 245,
+    "ids": [
+      245
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 ¿A que no sabes qué significados tiene el verbo \"pillar\"?\n\nЧитая книгу \"Toda la verdad de mis mentiras\", уже много раз встречаю глагол \"pi"
+  },
+  {
+    "id": 246,
+    "ids": [
+      246
+    ],
+    "score": 0,
+    "educational": true,
+    "reasons": [
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Ну и вдогонку расскажу историю с pillar, которая произошла на днях.\nВообще удивительно, когда наш мозг фокусируется на чем-то одном, мы боль"
+  },
+  {
+    "id": 247,
+    "ids": [
+      247
+    ],
+    "score": 2,
+    "educational": false,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков"
+    ],
+    "preview": "👋 ¿A que no sabes qué está escrito en esta pintada?\n\n❓Что написано? Переводим с andalûh❓\n\nПоделюсь еще классной статьей про этого artista ca"
+  },
+  {
+    "id": 248,
+    "ids": [
+      248,
+      249,
+      250,
+      251,
+      252
+    ],
+    "score": 2,
+    "educational": false,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков"
+    ],
+    "preview": "👋 ¡No hay nada mejor que empezar el finde en una librería!📖\n\nОбожаю книжные магазины за их атмосферу, бесконечные ряды книг и расслабляющий "
+  },
+  {
+    "id": 253,
+    "ids": [
+      253
+    ],
+    "score": 5,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "испанское слово с пояснением",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 ¿A que no sabes dónde se esconde el subjuntivo en Sevilla?❓\n\nDomingo de poesía desde las calles de Sevilla💘\nНемного поэзии с улиц Севильи:"
+  },
+  {
+    "id": 254,
+    "ids": [
+      254
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": ""
+  },
+  {
+    "id": 255,
+    "ids": [
+      255
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "1. Cuando tengo tiempo ________, leo un ___________."
+  },
+  {
+    "id": 256,
+    "ids": [
+      256
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "2 ¿Cómo se dice \"закладка для книги\"?"
+  },
+  {
+    "id": 257,
+    "ids": [
+      257
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "3 ¿Cuál de estas frases expresa correctamente la idea de localización en español? (“находиться далеко/близко”)"
+  },
+  {
+    "id": 258,
+    "ids": [
+      258
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "4 Estás en clase y el profesor, sin avisar, te hace una pregunta muy difícil sobre el tema de hoy. Tú reacción:"
+  },
+  {
+    "id": 259,
+    "ids": [
+      259
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "5 Si un amigo te dice: “Hoy no puedo salir, tengo mogollón de curro”, ¿qué quiere decir?"
+  },
+  {
+    "id": 260,
+    "ids": [
+      260
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "6 Un grupo de chavales habla de un concierto y uno dice: “El grupo nuevo es la polla”. ¿Qué significa en este contexto?"
+  },
+  {
+    "id": 261,
+    "ids": [
+      261
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "7 Completa las frases: 1) Si quieres hablar, es perfecto que _________ mañana.2) Es perfecto ____________ a España en primavera."
+  },
+  {
+    "id": 263,
+    "ids": [
+      263
+    ],
+    "score": 5,
+    "educational": false,
+    "reasons": [
+      "обучающие маркеры",
+      "испанское слово с пояснением",
+      "дневниковый пост, не учебная заметка"
+    ],
+    "preview": "👋 ¿A que no sabes qué significa DPM?\n\nРазгадываем испанские намеки из рекламы пива 🍻\nDPM - это на самом деле не только de pura malta (из чис"
+  },
+  {
+    "id": 264,
+    "ids": [
+      264
+    ],
+    "score": 3,
+    "educational": false,
+    "reasons": [
+      "обучающие маркеры"
+    ],
+    "preview": "👋 ¿A que no sabes cuál es la forma correcta \"uno de septiembre\" o \"primero de septiembre\" o \"septiembre/setiembre\"?👨‍🎓\n\nC 1️⃣ сентября🍃 всех"
+  },
+  {
+    "id": 265,
+    "ids": [
+      265
+    ],
+    "score": 0,
+    "educational": true,
+    "reasons": [
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 ¿A que no sabes cómo es mejor recordar que \"problema\" es \"un problema\" y no una problema\"?✍️\n\nВас тоже бесит, когда существительное на -а "
+  },
+  {
+    "id": 266,
+    "ids": [
+      266
+    ],
+    "score": 3,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 ¿A que no sabes cómo se llama \"красная рыба\" en español?➖\n\nПриветствую всех любителей рыбы вот такими рыбными новостями:\nКрасной рыбы в Ис"
+  },
+  {
+    "id": 267,
+    "ids": [
+      267
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": ""
+  },
+  {
+    "id": 268,
+    "ids": [
+      268,
+      269
+    ],
+    "score": 6,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "испанское слово с пояснением",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋¿A que no sabes que el atún no se elige al tuntún?🐟\n\nВ продолжение рыбной темы, предлагаю разобрать вот такую рифму из рекламы тунца!\n\nВ ре"
+  },
+  {
+    "id": 270,
+    "ids": [
+      270
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "👋 ¿A qué no sabes que es viernes y el cuerpo lo sabe?☕️✅\n\n¿Qué tal ha arrancado vuestro viernes?\nКак ваша пятница, друзья?\nЯ вот только поти"
+  },
+  {
+    "id": 271,
+    "ids": [
+      271
+    ],
+    "score": 3,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "¡Feliz día del docente! 👩‍🏫📝📚\n\nС днём учителя всех коллег!\n\nФраза с фото:\n\nЖизнь — это путь, на котором ты и учитель, и ученик: иногда тебе "
+  },
+  {
+    "id": 272,
+    "ids": [
+      272,
+      273
+    ],
+    "score": 4,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "культурное пояснение",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 ¿A que no sabes que hoy es el Día de la Hispanidad?💬\n\nСегодня в Испании отмечается праздник Día de la Hispanidad, который и про испанскую "
+  },
+  {
+    "id": 274,
+    "ids": [
+      274
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "👋 ¿Vamos a probar algo nuevo hoy?\n\nПопробуем новый формат сегодня. Формат \"подслушано у испанцев\"👄🇪🇸\nЧитаем вот такой мини-диалог и угадывае"
+  },
+  {
+    "id": 275,
+    "ids": [
+      275
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿Dónde están las personas del diálogo anterior?"
+  },
+  {
+    "id": 276,
+    "ids": [
+      276
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿Qué palabra falta en el diálogo anterior?"
+  },
+  {
+    "id": 277,
+    "ids": [
+      277,
+      278
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋¿A que no sabes que este sábado España cambia de hora?🕒\n\n🇪🇸Сегодня начнем с жарких новостей из Испании:\n Педро Санчес предложил не переводи"
+  },
+  {
+    "id": 279,
+    "ids": [
+      279,
+      280,
+      281
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 ¿A que no sabes qué frutas y verduras se venden en cada temporada?🍎🍊🍉🍇🥦🥕🥑\n\nВ эфире рубрика \"Продукты из карефура\"🛒\nВ прошлый раз была pesc"
+  },
+  {
+    "id": 282,
+    "ids": [
+      282,
+      283,
+      284,
+      285,
+      286
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "культурное пояснение",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 ¿A que no sabes que hoy es el Día de Muertos?\n\nТрадиционно 1 и 2 ноября - День Мертвых или Día de Muertos  (звучит жутко🙈), который ярче в"
+  },
+  {
+    "id": 287,
+    "ids": [
+      287
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "Поделюсь видео, которое смотрели и разбирали на уроке про то, как украсили в этом году  главную площадь в столице Мексики к празднику:\nMega "
+  },
+  {
+    "id": 288,
+    "ids": [
+      288,
+      289,
+      290,
+      291,
+      292,
+      293,
+      294,
+      295
+    ],
+    "score": 0,
+    "educational": true,
+    "reasons": [
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋¿A que no sabes que hay un pueblo blanco precioso - Vejer de la Frontera?🤍\n\nВ этом месяце я продолжаю путешествовать по белым городкам Анда"
+  },
+  {
+    "id": 296,
+    "ids": [
+      296,
+      297
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "Ну и не могла не поделиться волшебным закатом с холма - una puesta de sol preciosa❤️\nКстати мельницы - тоже характерная часть пейзажа городк"
+  },
+  {
+    "id": 298,
+    "ids": [
+      298
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "👋 ¿A que no sabes que ya ha salido el nuevo álbum de Rosalía?🎧💃\n\nВ ноябре выходит новый альбом Росалии - испанской певицы, которая какие тол"
+  },
+  {
+    "id": 299,
+    "ids": [
+      299
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "Обещанная статья про Christiancore - очень много красивых метафор и есть над чем поразмыслить!\n¡Echadle un vistazo!😉"
+  },
+  {
+    "id": 300,
+    "ids": [
+      300
+    ],
+    "score": 2,
+    "educational": false,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков"
+    ],
+    "preview": "👋 ¿Vamos a por un café?☕️\n\nНачнем день с утренней зарядки para ponerse las pilas para todo el día🔋 - зарядиться на весь день не только кофе,"
+  },
+  {
+    "id": 302,
+    "ids": [
+      302,
+      303,
+      304,
+      305,
+      306,
+      307,
+      308
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "👋 ¿A que no sabes que el fin de semana trabajé de guía por Sevilla?🥰\n\nВ выходные показывала Севилью Алене - коллеге по лицею ВШЭ, но на само"
+  },
+  {
+    "id": 309,
+    "ids": [
+      309
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": ""
+  },
+  {
+    "id": 310,
+    "ids": [
+      310
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": ""
+  },
+  {
+    "id": 311,
+    "ids": [
+      311
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "👋 ¿A que no sabes que se puede practicar la audición en el autobús?🎧💭\n\nМой самый любимый способ практиковать аудирование - в автобусе!\nВот т"
+  },
+  {
+    "id": 312,
+    "ids": [
+      312
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿Qué significa la expresión “caer redonda”?"
+  },
+  {
+    "id": 313,
+    "ids": [
+      313
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿Qué significa la expresión “quedarse frito”?"
+  },
+  {
+    "id": 314,
+    "ids": [
+      314,
+      315,
+      316
+    ],
+    "score": 5,
+    "educational": true,
+    "reasons": [
+      "испанское слово с пояснением",
+      "культурное пояснение",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋¿A que no sabes que el Viernes Negro ya está aquí?🛍💳\n\nЧерная пятница уже совсем близко!\nХоть и зародилась данная традиция в США, теперь во "
+  },
+  {
+    "id": 317,
+    "ids": [
+      317
+    ],
+    "score": 3,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 ¿A que no sabes sobre el lado oscuro de las compras?🛍\n\nПродолжим тему покупок и в этот раз предлагаю посмотреть на нее с другой стороны, а"
+  },
+  {
+    "id": 318,
+    "ids": [
+      318
+    ],
+    "score": 2,
+    "educational": false,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков"
+    ],
+    "preview": "👋 ¿Vamos a practicar la comprensión auditiva con \"Confesiones de una compradora compulsiva\"?🛍\n\nВзбодримся в этот первый день зимы и потренир"
+  },
+  {
+    "id": 319,
+    "ids": [
+      319
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "1)El libro que encuentra se titula – “Controla las ganas de ______”"
+  },
+  {
+    "id": 320,
+    "ids": [
+      320
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "2)¿Te sientes constantemente _______ por las tiendas?"
+  },
+  {
+    "id": 321,
+    "ids": [
+      321
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "3)¿Se te acelera el corazón cuando ves nuevos _________  ordenados perfectamente?"
+  },
+  {
+    "id": 322,
+    "ids": [
+      322
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "5)¿Has contestado otra ves que “___”?"
+  },
+  {
+    "id": 323,
+    "ids": [
+      323
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "6)Paso uno - ¡___________ tu vida, despréndete de todo! Lo metes en cajas y lo tiras."
+  },
+  {
+    "id": 324,
+    "ids": [
+      324
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "7)¡Simplicidad y _______ es tu nuevo lema!"
+  },
+  {
+    "id": 325,
+    "ids": [
+      325
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "8)De camino al trabajo ignora las seductoras tentaciones de los __________"
+  },
+  {
+    "id": 326,
+    "ids": [
+      326
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "9) Tu nuevo mantra es – “ ¿Me hace _____?”"
+  },
+  {
+    "id": 327,
+    "ids": [
+      327,
+      328,
+      329,
+      330
+    ],
+    "score": 2,
+    "educational": false,
+    "reasons": [
+      "культурное пояснение",
+      "мало обучающих признаков"
+    ],
+    "preview": "👋¿A que no sabes que ha empezado la época más bonita del año?🤩🎄🤩\n\nДелюсь предрождественским настроением с улиц Севильи❤️\n\n1️⃣Belén в обычной"
+  },
+  {
+    "id": 331,
+    "ids": [
+      331,
+      332,
+      333
+    ],
+    "score": 4,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋¿A que no sabes cómo se puede expresar la falta de tiempo en español?⏰🏃‍♀️🎄\n\nКто тут у нас уже забегался в суете новогодних деньков? Как же"
+  },
+  {
+    "id": 334,
+    "ids": [
+      334
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": ""
+  },
+  {
+    "id": 335,
+    "ids": [
+      335
+    ],
+    "score": 5,
+    "educational": true,
+    "reasons": [
+      "испанское слово с пояснением",
+      "культурное пояснение",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 ¿A que no sabes qué cantan los españoles en la Navidad?🎄🎶\n\nУ нас уже полный джингл белс, то есть Navidad🎄\nЗасняла вам, как детей с утра за"
+  },
+  {
+    "id": 336,
+    "ids": [
+      336
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "La canción del vídeo se llama..."
+  },
+  {
+    "id": 337,
+    "ids": [
+      337,
+      338
+    ],
+    "score": 3,
+    "educational": true,
+    "reasons": [
+      "испанское слово с пояснением",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 ¿A que no sabes que en mi barrio hay un belén muy bonito?🏡\n\nИтак вчера мы с вами слушали villancico \"Mi burrito Sabanero\", в котором молод"
+  },
+  {
+    "id": 339,
+    "ids": [
+      339
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 ¿A que no sabes cómo se siente la Navidad?🧤🌲🍭❄️\n\nПродолжаем создавать праздничную атмосферу Рождества и Нового года🎄\nСегодня проверяем наш"
+  },
+  {
+    "id": 340,
+    "ids": [
+      340
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿Qué colores tiene la Navidad? Elige o escribe tu opción en los comentarios"
+  },
+  {
+    "id": 341,
+    "ids": [
+      341
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿A qué sabe la Navidad? Elige o escribe tu opción en los comentarios"
+  },
+  {
+    "id": 342,
+    "ids": [
+      342
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿A qué huele la Navidad? Eligo o escribe tu opción en los comentarios."
+  },
+  {
+    "id": 343,
+    "ids": [
+      343
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿Qué se oye en la Navidad? Elige o escribe tu opción en los comentarios."
+  },
+  {
+    "id": 344,
+    "ids": [
+      344
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿Cómo se siente al tacto la Navidad? Elige o escribe tu opción en los comentarios."
+  },
+  {
+    "id": 345,
+    "ids": [
+      345
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": ""
+  },
+  {
+    "id": 346,
+    "ids": [
+      346,
+      347,
+      348,
+      349,
+      350,
+      351
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "👋 ¡Modo Navidad activado en Sevilla!🌲\n\nAqui os comparto algunas de las fotos y vídeos que he tomado en las calles de Sevilla🥰\n🔢Alumbrado, Av"
+  },
+  {
+    "id": 352,
+    "ids": [
+      352,
+      353,
+      354,
+      355
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 ¿A que no sabes qué dulces son típicos durante las fiestas navideñas?🌲🍫\n\nYa es hora de empezar a preparar la mesa navideña - y hoy os trai"
+  },
+  {
+    "id": 356,
+    "ids": [
+      356
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿Cuál es tu dulce favorito?"
+  },
+  {
+    "id": 358,
+    "ids": [
+      358
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "🌲¡Felices fiestas a todos! 🌲\n\nQue el año 2026 os regale muchos momentos para sonreír y que sea tan acogedor como este vídeo de mis vecinos c"
+  },
+  {
+    "id": 359,
+    "ids": [
+      359
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "культурное пояснение",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 ¿A que no sabes qué se esconde en el Roscón de Reyes?👑\n\n¡Feliz día de Reyes Magos!\nС днём трёх Волхвов!\n\nСегодня, 6 января, отмечается пра"
+  },
+  {
+    "id": 360,
+    "ids": [
+      360,
+      361,
+      362,
+      363,
+      364,
+      365,
+      366,
+      367,
+      368,
+      369
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "¡Empezar el año viajando siempre es buena idea!🇪🇸🇪🇸\n\nНачало года и снова в\n🅰️ 🅰️ 🅰️ 🅰️🅰️🅰️\n\n Recomendaciones или что понравилось в этот раз:"
+  },
+  {
+    "id": 370,
+    "ids": [
+      370,
+      371
+    ],
+    "score": 0,
+    "educational": true,
+    "reasons": [
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 ¿Qué tal lleváis el primer día después de las vacaciones? 🔋🪫\n\nSe han acabado las fiestas y es hora de volver a trabajar o estudiar.\nHay do"
+  },
+  {
+    "id": 372,
+    "ids": [
+      372
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿Cómo estás el primer día después de las vacaciones navideñas?"
+  },
+  {
+    "id": 373,
+    "ids": [
+      373,
+      374
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "Por fin🎉 При получении сотрудник Extranjería пританцовывал и уже явно хотел тусить на feria de abril😅 А вы думаете, почему так долго тут все"
+  },
+  {
+    "id": 375,
+    "ids": [
+      375,
+      376
+    ],
+    "score": 3,
+    "educational": true,
+    "reasons": [
+      "испанское слово с пояснением",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 ¿A que no sabes que estamos en alerta por la borrasca en Sevilla?🌧\n\nАндалусия переживает очередной циклон - la borrasca 💨\nПогода совсем \"с"
+  },
+  {
+    "id": 377,
+    "ids": [
+      377,
+      378
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 ¿A que no sabes qué canciones escucho en bucle?🎧\n\nЕще одно полезное выражение для любителей слушать одни и те же песни на повторе или на р"
+  },
+  {
+    "id": 379,
+    "ids": [
+      379,
+      380
+    ],
+    "score": 3,
+    "educational": false,
+    "reasons": [
+      "обучающие маркеры"
+    ],
+    "preview": "👋 ¿A que no sabes que he participado en un podcast?🎧\n\nСегодня хочу поделиться интересным опытом - запись подкаста на испанском.\nПодкаст назы"
+  },
+  {
+    "id": 381,
+    "ids": [
+      381
+    ],
+    "score": 3,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 ¿A que no sabes qué muletillas se usan mucho en Andalucía? 🤗\n\nВ этот раз поговорим о \"словах-паразитах\" или тех словах, которые на самом-т"
+  },
+  {
+    "id": 382,
+    "ids": [
+      382
+    ],
+    "score": 2,
+    "educational": false,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков"
+    ],
+    "preview": "👋¿A que no sabes que se está acercando el Día de San Valentín?❤️\n\nС Днём Святого Валентина у многих разные отношения, так сказать, una relac"
+  },
+  {
+    "id": 383,
+    "ids": [
+      383
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿Qué es una red flag?"
+  },
+  {
+    "id": 384,
+    "ids": [
+      384
+    ],
+    "score": 3,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "🚩La inesperada \"red flag\"🚩\nРазбираем некоторые фразы со свидания из программы First Dates🍸\n\n🤩La veo un poquito mayor para mí.\nЯ думаю, что о"
+  },
+  {
+    "id": 385,
+    "ids": [
+      385
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "La red flag de esta cita es:"
+  },
+  {
+    "id": 386,
+    "ids": [
+      386,
+      387,
+      388,
+      389,
+      390,
+      391
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "🩷14 de febrero o la cita perfecta en los Jardines del Real Alcázar de Sevilla👸\n\nАлькасар в Севилье — один из самых красивых королевских двор"
+  },
+  {
+    "id": 392,
+    "ids": [
+      392
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 ¿A que no sabes qué diferencia hay entre ser y estar?\n\nСегодня об одном из наболевших случаев использования ser/estar - поговорим о местах"
+  },
+  {
+    "id": 393,
+    "ids": [
+      393
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": "📝Como he prometido, aquí os traigo un pequeño test \"Ser o estar\"👇"
+  },
+  {
+    "id": 394,
+    "ids": [
+      394
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": "🎲 Тест «¿Ser o estar?»\n🖊 11 вопросов  ·  ⏱ 30 сек"
+  },
+  {
+    "id": 395,
+    "ids": [
+      395
+    ],
+    "score": 9,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "испанское слово с пояснением",
+      "культурное пояснение"
+    ],
+    "preview": "🎭 ¿A que no sabes que estamos en la época de carnavales en España?😛\n\nCarnaval — один из самых ожидаемых праздников в Испании. Он проходит в "
+  },
+  {
+    "id": 396,
+    "ids": [
+      396
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "культурное пояснение",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "🧘‍♀Tranquilidad sin filtros💐🦋🤍\n\nОдно из любимых слов испанцев - tranquilo😇\n\nЧто за ним скрывается?  “Tranquilo” puede significar: no te preo"
+  },
+  {
+    "id": 397,
+    "ids": [
+      397
+    ],
+    "score": 5,
+    "educational": false,
+    "reasons": [
+      "обучающие маркеры",
+      "испанское слово с пояснением",
+      "дневниковый пост, не учебная заметка"
+    ],
+    "preview": "Como dice el refrán español:\nLa primavera la sangre altera - или \"весна будоражит кровь\"\nХоть официально еще не весна, но температура в 24 г"
+  },
+  {
+    "id": 398,
+    "ids": [
+      398
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "Какой уровень испанского у вас сейчас?"
+  },
+  {
+    "id": 399,
+    "ids": [
+      399
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "Чтобы хотелось побольше потренировать?"
+  },
+  {
+    "id": 400,
+    "ids": [
+      400
+    ],
+    "score": -5,
+    "educational": false,
+    "reasons": [
+      "мало текста"
+    ],
+    "preview": ""
+  },
+  {
+    "id": 401,
+    "ids": [
+      401
+    ],
+    "score": 3,
+    "educational": false,
+    "reasons": [
+      "обучающие маркеры"
+    ],
+    "preview": "🇪🇸Набор в разговорный клуб по испанскому для уровня A1–A2\nПо результатам опроса большинство из вас сейчас на начальном уровне и хочет больше"
+  },
+  {
+    "id": 402,
+    "ids": [
+      402
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "культурное пояснение",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "¿A que no sabes cómo se celebra el 8️⃣🔤 en España?\n\nС международным женским днём всех причастных!\nВ Испании этот праздник совсем не про цвет"
+  },
+  {
+    "id": 403,
+    "ids": [
+      403
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "https://youtu.be/CCQPf0e9uy8\n\nПосмотреть на демонстрации 8М в крупных городах Испании и послушать мнения женщин можно в этом репортаже👇"
+  },
+  {
+    "id": 404,
+    "ids": [
+      404,
+      405,
+      406,
+      407,
+      408,
+      409,
+      410,
+      411
+    ],
+    "score": 4,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "культурное пояснение"
+    ],
+    "preview": "🏳️León🏳️ - город в автономии Castilla y León, сохранивший в себе атмосферу средневековья. Названный в честь римского легиона ( legio, которо"
+  },
+  {
+    "id": 412,
+    "ids": [
+      412,
+      413,
+      414,
+      415,
+      416,
+      417,
+      418,
+      419,
+      420,
+      421
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "культурное пояснение",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Salamanca me ha robado el corazón...por tercera vez🇪🇸\nЭто мой третий раз в Саламанке, и она не перестает меня удивлять!\n🏛Исторический центр "
+  },
+  {
+    "id": 422,
+    "ids": [
+      422
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "¿A que no sabes que la Semana Santa está a la vuelta de la esquina?\n\nВот уже в это воскресенье начнется одно из самых ярких событий Севильи "
+  },
+  {
+    "id": 423,
+    "ids": [
+      423,
+      424,
+      425,
+      426
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "👋 Aquí os comparto unas fotos de este finde - Sábado de Pasión✨\n\n¡La Semana Santa ya está aquí! Y eso significa que toca cambiar todas las r"
+  },
+  {
+    "id": 427,
+    "ids": [
+      427
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "Пока автобус меняет свой маршрут, а все новые люди подсаживаются по пути в центр города, загадаю вам загадку - ❓что за предмет держит в рука"
+  },
+  {
+    "id": 428,
+    "ids": [
+      428
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "El objeto es..."
+  },
+  {
+    "id": 429,
+    "ids": [
+      429,
+      430
+    ],
+    "score": 3,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "Как правильно ответили на предыдущий опрос - это была silla plegable (складной стул)🪑\nВо время Semana Santa люди приходят заранее, чтобы зан"
+  },
+  {
+    "id": 431,
+    "ids": [
+      431,
+      432,
+      433,
+      434,
+      435,
+      436,
+      437,
+      438
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "✨Semana Santa 2026✨\n🟠Nazarenos\n🟠Procesión de la Hermandad de los Negritos\n🟠Procesión de la Hermandad del Sol\n\n¡Qué bonitos recuerdos!"
+  },
+  {
+    "id": 439,
+    "ids": [
+      439
+    ],
+    "score": 6,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "культурное пояснение"
+    ],
+    "preview": "👋 ¿A que no sabes como se dice \"слиться\" en español?📝\n\nПару дней назад пыталась вспомнить, как будет \"слиться\" на испанском, именно в таком "
+  },
+  {
+    "id": 440,
+    "ids": [
+      440
+    ],
+    "score": 0,
+    "educational": true,
+    "reasons": [
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "¿A que no sabes de dónde viene la expresión \"No veo ni un pimiento\"?🌶\nСегодня на разборе фраза-слоган магазина оптики!\n\nSu origen se remonta"
+  },
+  {
+    "id": 441,
+    "ids": [
+      441,
+      442,
+      443,
+      444,
+      445
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "💃Ya huele a Feria💃\n\nНемного поделюсь настроением приближающейся Feria de Abril!\nВ городе уже вывесили balconeras со строчками из sevillanas "
+  },
+  {
+    "id": 446,
+    "ids": [
+      446
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "El timbre escolar, edición \"Feria de Abril\"🪭\nЭту песню я узнаю из тысячи💃😆\nПомните, уже слушали с вами школьные звонки под Рождество - тепер"
+  },
+  {
+    "id": 447,
+    "ids": [
+      447
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "¿Qué canción es?"
+  },
+  {
+    "id": 448,
+    "ids": [
+      448,
+      449,
+      450,
+      451,
+      452,
+      453,
+      454,
+      455
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "Hola💃¿A que no sabes qué esconden las balconeras de Feria de Abril?\n\nПредлагаю погадать на ... плакатах, которые вывешивают на Ферию на балк"
+  },
+  {
+    "id": 456,
+    "ids": [
+      456,
+      457,
+      458,
+      459,
+      460,
+      461,
+      462,
+      463,
+      464
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "🪭Feria de Abril🪭\nКак всегда ярко, празднично, громко!\n¡Qué ambiente!\n\nУже советовала сериал \"Allí abajo\" - там тоже есть серия про Севильску"
+  },
+  {
+    "id": 465,
+    "ids": [
+      465,
+      466,
+      467,
+      468,
+      469,
+      470,
+      471
+    ],
+    "score": 2,
+    "educational": false,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков",
+      "дневниковый пост, не учебная заметка"
+    ],
+    "preview": "¿A que no sabes que el español está lleno de expresiones con animales?🐾\n\nСпонсор сегодняшнего поста - senderismo в Арасене! Это место самого"
+  },
+  {
+    "id": 472,
+    "ids": [
+      472
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "Ser la ____ negra."
+  },
+  {
+    "id": 473,
+    "ids": [
+      473
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "Estar más loco que una ___."
+  },
+  {
+    "id": 474,
+    "ids": [
+      474
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "Vivir a __ entre dos ciudades."
+  },
+  {
+    "id": 475,
+    "ids": [
+      475
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "Comer como un ___."
+  },
+  {
+    "id": 476,
+    "ids": [
+      476
+    ],
+    "score": -10,
+    "educational": false,
+    "reasons": [
+      "опрос"
+    ],
+    "preview": "Es el tiempo de ___flacas/gordas."
+  },
+  {
+    "id": 477,
+    "ids": [
+      477
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "¿A que no sabes que Sevilla acogió la presentación de la serie \"Berlín\"?🤠\n\nВ эти выходные Севилья гремела - красная ковровая дорожка, знамен"
+  },
+  {
+    "id": 478,
+    "ids": [
+      478,
+      479,
+      480,
+      481,
+      482,
+      483
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "👋 ¿A que no sabes que ya ha llegado el verdadero calor a Sevilla?💨🔥\n\n¡Vamos a ponernos al día!\nПока я в поте лица (буквально!) пытаюсь  сдел"
+  },
+  {
+    "id": 484,
+    "ids": [
+      484,
+      485
+    ],
+    "score": 3,
+    "educational": false,
+    "reasons": [
+      "обучающие маркеры"
+    ],
+    "preview": "Un pequeño sueño hecho realidad📚💫\n\nВот так вот просто можно прийти на подпись книг (firma de libros) и встретиться вживую с Elísabet Benaven"
+  },
+  {
+    "id": 486,
+    "ids": [
+      486
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "¿A que no sabes cuál es la fórmula más común de terminar un mensaje en español?\n\nТак как у меня идёт уже третий круг ада переписки с испанца"
+  },
+  {
+    "id": 487,
+    "ids": [
+      487
+    ],
+    "score": 2,
+    "educational": true,
+    "reasons": [
+      "обучающие маркеры",
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "📣Срочное включение по нашим нелюбимым pasados⚡\nА давайте-ка проверим себя по indefinido/imperfecto.\n\n📱📝Сохраняйте полезность, прежде чем дел"
+  },
+  {
+    "id": 488,
+    "ids": [
+      488
+    ],
+    "score": 0,
+    "educational": true,
+    "reasons": [
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
+    ],
+    "preview": "¿A que no sabes cómo quedar con el propietario del piso?🏠\n\nПродолжаем серию постов о съеме квартиры🔐\nПереходим к моменту просмотра квартиры,"
+  },
+  {
+    "id": 489,
+    "ids": [
+      489,
+      490,
+      491,
+      492,
+      493,
+      494,
+      495,
+      496,
+      497,
+      498
+    ],
+    "score": 0,
+    "educational": false,
+    "reasons": [
+      "мало обучающих признаков"
+    ],
+    "preview": "¿A que no sabes cuáles son las mejores terrazas de Sevilla?\n\nAquí os dejo mi top3️⃣de terrazas que os van a dejar boquiabiertos🤩\n\n1️⃣📍Torre "
+  },
+  {
+    "id": 499,
+    "ids": [
+      499,
       500,
       501,
       502,
@@ -91,10 +3445,11 @@
       520
     ],
     "score": 2,
-    "educational": false,
+    "educational": true,
     "reasons": [
       "обучающие маркеры",
-      "мало обучающих признаков"
+      "мало обучающих признаков",
+      "отобрано при разборе обучающих публикаций"
     ],
     "preview": "¿A que no sabes que Argentina está en la final del Mundial 2026?🇦🇷\n\n¡Qué partidazo! ¡Y qué remontada!\nПосле вчерашней игры сборная Аргентины"
   },

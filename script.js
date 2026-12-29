@@ -53,6 +53,14 @@ dots.forEach((dot, index) => {
     });
 });
 
+document.querySelectorAll('.slider-arrow').forEach((button) => {
+    button.addEventListener('click', () => {
+        const direction = Number(button.getAttribute('data-dir') || '1');
+        showSlide(currentSlide + direction);
+        startSlider();
+    });
+});
+
 if (slider) {
     slider.addEventListener('mouseenter', stopSlider);
     slider.addEventListener('mouseleave', startSlider);
