@@ -29,6 +29,37 @@ CHANNEL_URL = f"https://t.me/{CHANNEL}"
 WHATSAPP_URL = "https://wa.me/34610036712"
 WHATSAPP_LABEL = "+34 610 03 67 12"
 TELEGRAM_LESSONS = "https://t.me/Elena_profe_de_ele"
+SITE_KEYWORDS = "уроки испанского, испанский язык, фонетика, лексика, грамматика, DELE, SIELE, Елена Макарова"
+SITE_HEADER = f"""
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="site-header__brand" href="/">Elena Makarova<span>Español con ELE</span></a>
+            <nav class="site-header__socials" aria-label="Соцсети">
+                <a class="social-btn social-btn--icon" href="https://youtu.be/4IEGA4B4Re8?si=znDUS_OGi8hipvxw" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                    <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.7 4.6 12 4.6 12 4.6s-5.7 0-7.5.5A3 3 0 0 0 2.4 7.2 31 31 0 0 0 2 12a31 31 0 0 0 .4 4.8 3 3 0 0 0 2.1 2.1c1.8.5 7.5.5 7.5.5s5.7 0 7.5-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22 12a31 31 0 0 0-.4-4.8ZM10 15.5v-7l6 3.5-6 3.5Z"/></svg>
+                </a>
+                <a class="social-btn social-btn--icon" href="{WHATSAPP_URL}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp {WHATSAPP_LABEL}">
+                    <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.33 4.94L2 22l5.39-1.41a10 10 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2Zm5.76 13.99c-.24.68-1.4 1.25-1.94 1.33-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.26-4.79-4.2-4.93-4.39-.14-.19-1.15-1.53-1.15-2.92 0-1.39.73-2.07.99-2.35.26-.28.57-.35.76-.35h.55c.17 0 .41-.07.64.49.24.58.81 2 .88 2.14.07.14.12.31.02.5-.1.19-.14.31-.28.48-.14.17-.3.37-.42.5-.14.14-.28.29-.12.56.16.28.71 1.17 1.53 1.9 1.05.93 1.94 1.22 2.21 1.36.28.14.44.12.6-.07.17-.19.7-.81.89-1.09.19-.28.37-.23.64-.14.26.1 1.67.79 1.96.93.28.14.47.21.54.33.07.12.07.68-.17 1.36Z"/></svg>
+                </a>
+                <a class="social-btn social-btn--icon" href="{CHANNEL_URL}" target="_blank" rel="noopener noreferrer" aria-label="Telegram-группа">
+                    <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.9 4.7c.2-.8-.6-1.5-1.4-1.2L2.8 10.4c-.8.3-.8 1.4 0 1.7l4.6 1.7 1.8 5.7c.2.7 1.1.9 1.6.4l2.6-2.6 4.9 3.6c.6.4 1.4.1 1.6-.7l3.1-15.5ZM8.3 13.1l9.7-6.1-7.7 7.5-.3 3.4-1.5-4.7-3.5-1.3 3.3-1.3Z"/></svg>
+                </a>
+                <a class="social-btn social-btn--icon" href="https://www.instagram.com/elena_makarova_esp/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9A5.5 5.5 0 0 1 16.5 22h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm9 2h-9A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm6.2-2.1a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>
+                </a>
+                <a class="social-btn social-btn--icon" href="https://www.linkedin.com/in/elena-makarova-a8163b20/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <svg class="social-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.5 6.3a2.3 2.3 0 1 1 0-4.6 2.3 2.3 0 0 1 0 4.6ZM4.3 22h4.3V8.2H4.3V22ZM13 8.2H8.9V22h4.3v-7.2c0-1.9.4-3.7 2.8-3.7s2.4 2.2 2.4 3.9V22H23v-8c0-3.9-.8-6.9-5.3-6.9-2.2 0-3.6 1.2-4.2 2.3h-.1V8.2Z"/></svg>
+                </a>
+            </nav>
+            <button class="site-header__toggle" type="button" aria-expanded="false" aria-controls="site-nav">Меню</button>
+            <nav class="site-header__nav" id="site-nav" aria-label="Основное меню">
+                <a href="/">Главная</a>
+                <a href="/blog.html">Блог</a>
+                <a href="/dele-siele.html">DELE и SIELE</a>
+                <a class="site-header__cta" href="{TELEGRAM_LESSONS}" target="_blank" rel="noopener noreferrer">Записаться</a>
+            </nav>
+        </div>
+    </header>"""
 FONT_LINKS = """
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -951,6 +982,109 @@ def render_article_videos(article: dict, videos: list[dict]) -> str:
     return "\n".join(blocks)
 
 
+def article_keywords(title: str) -> str:
+    return f"{title}, испанский язык, фонетика, лексика, уроки испанского"
+
+
+def breadcrumb_html(items: list[tuple[str, str | None]]) -> str:
+    parts = []
+    for index, (label, href) in enumerate(items):
+        if href and index < len(items) - 1:
+            parts.append(f'<li><a href="{href}">{html.escape(label)}</a></li>')
+        else:
+            parts.append(f'<li aria-current="page">{html.escape(label)}</li>')
+    return (
+        '<nav class="breadcrumbs" aria-label="Навигация"><ol>'
+        + "".join(parts)
+        + "</ol></nav>"
+    )
+
+
+def breadcrumb_ld(items: list[tuple[str, str]]) -> dict:
+    return {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": index,
+                "name": name,
+                "item": url,
+            }
+            for index, (name, url) in enumerate(items, start=1)
+        ],
+    }
+
+
+RELATED_STOP = {
+    "hola",
+    "a",
+    "que",
+    "no",
+    "sabes",
+    "este",
+    "esta",
+    "como",
+    "para",
+    "сегодня",
+    "испанского",
+    "испанский",
+}
+
+
+def related_tokens(text: str) -> set[str]:
+    words = re.findall(r"[A-Za-zА-Яа-яЁё]{4,}", (text or "").lower())
+    return {word for word in words if word not in RELATED_STOP}
+
+
+def related_articles(current: dict, built: list[dict], limit: int = 3) -> list[dict]:
+    current_tokens = related_tokens(f"{current.get('title', '')} {current.get('text', '')}")
+    scored = []
+    for other in built:
+        if other["id"] == current["id"]:
+            continue
+        score = len(current_tokens & related_tokens(f"{other.get('title', '')} {other.get('text', '')}"))
+        scored.append((score, other.get("datetime") or "", other))
+    scored.sort(key=lambda item: (item[0], item[1]), reverse=True)
+    picked = [item[2] for item in scored if item[0] > 0][:limit]
+    if len(picked) < limit:
+        for other in built:
+            if other["id"] != current["id"] and other not in picked:
+                picked.append(other)
+            if len(picked) == limit:
+                break
+    return picked
+
+
+def related_html(articles: list[dict]) -> str:
+    if not articles:
+        return ""
+    items = []
+    for article in articles:
+        thumb = article["images"][0] if article.get("images") else f"blog/media/{article['id']}-video-1.webp"
+        if not (ROOT / thumb).exists():
+            thumb = "og.jpg"
+        items.append(
+            f'<a class="blog-related__item" href="/blog/{article["slug"]}.html">'
+            f'<img src="/{thumb}" alt="{html.escape(article["title"])}" width="96" height="72" loading="lazy">'
+            f'<strong>{html.escape(article["title"])}</strong></a>'
+        )
+    return (
+        '<section class="blog-related"><h2>Читайте также</h2>'
+        f'<div class="blog-related__list">{"".join(items)}</div></section>'
+    )
+
+
+AUTHOR_CARD = """
+                    <aside class="blog-author">
+                        <img src="/avatar.webp" alt="Елена Макарова, преподаватель испанского языка" width="64" height="64">
+                        <div>
+                            <p class="blog-author__name">Елена Макарова</p>
+                            <p>Магистр Университета Севильи, аккредитованный экзаменатор DELE и SIELE.</p>
+                        </div>
+                    </aside>"""
+
+
 def page_shell(
     title: str,
     description: str,
@@ -959,6 +1093,7 @@ def page_shell(
     extra_head: str = "",
     og_image: str = "https://makarova.es/og.jpg",
     og_type: str = "article",
+    keywords: str = SITE_KEYWORDS,
 ) -> str:
     return f"""<!DOCTYPE html>
 <html lang="ru">
@@ -967,6 +1102,7 @@ def page_shell(
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{html.escape(title)}</title>
     <meta name="description" content="{html.escape(description)}">
+    <meta name="keywords" content="{html.escape(keywords)}">
     <meta name="robots" content="index,follow,max-image-preview:large">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <link rel="canonical" href="{canonical}">
@@ -988,6 +1124,7 @@ def page_shell(
     {extra_head}
 </head>
 <body>
+    {SITE_HEADER}
     <main>
         {body}
     </main>
@@ -996,7 +1133,7 @@ def page_shell(
             <p>&copy; 2026 Elena Makarova - Español con ELE</p>
             <p class="footer-links">
                 <a href="/">Главная</a>
-                <a href="/blog.html">Blog</a>
+                <a href="/blog.html">Блог</a>
                 <a href="{TELEGRAM_LESSONS}" target="_blank" rel="noopener noreferrer">Telegram для записи</a>
                 <a href="{WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">WhatsApp {WHATSAPP_LABEL}</a>
                 <a href="{CHANNEL_URL}" target="_blank" rel="noopener noreferrer">Telegram @{CHANNEL}</a>
@@ -1010,6 +1147,7 @@ def page_shell(
         <span class="blog-channel-float__title">Канал в Telegram</span>
         <span>@{CHANNEL}</span>
     </a>
+    <script src="/site-header.js" defer></script>
     <script src="/blog-channel.js" defer></script>
 </body>
 </html>
@@ -1090,9 +1228,9 @@ def cmd_build() -> None:
         <script>document.documentElement.classList.add("blog-js");</script>
         <section class="page-hero">
             <div class="container">
-                <p><a href="/">← На главную</a></p>
-                <h1>Blog</h1>
-                <p>Обучающие заметки Елены Макаровой об испанском языке.</p>
+                {breadcrumb_html([("Главная", "/"), ("Блог", None)])}
+                <h1>Блог</h1>
+                <p>Обучающие заметки Елены Макаровой об испанском языке: лексика, грамматика, фонетика и культура Испании.</p>
                 {CHANNEL_CTA}
                 {CONTACT_CTA}
             </div>
@@ -1121,29 +1259,40 @@ def cmd_build() -> None:
     """
     listing_ld = {
         "@context": "https://schema.org",
-        "@type": "Blog",
-        "name": "Blog Елены Макаровой",
-        "url": "https://makarova.es/blog.html",
-        "inLanguage": "ru",
-        "author": {"@type": "Person", "name": "Елена Макарова", "url": "https://makarova.es/"},
-        "blogPost": [
+        "@graph": [
             {
-                "@type": "BlogPosting",
-                "headline": article["title"],
-                "url": f"https://makarova.es/blog/{article['slug']}.html",
-                "datePublished": article.get("datetime"),
-            }
-            for article in built
+                "@type": "Blog",
+                "name": "Блог Елены Макаровой",
+                "url": "https://makarova.es/blog.html",
+                "inLanguage": "ru",
+                "author": {"@type": "Person", "name": "Елена Макарова", "url": "https://makarova.es/"},
+                "blogPost": [
+                    {
+                        "@type": "BlogPosting",
+                        "headline": article["title"],
+                        "url": f"https://makarova.es/blog/{article['slug']}.html",
+                        "datePublished": article.get("datetime"),
+                    }
+                    for article in built
+                ],
+            },
+            breadcrumb_ld(
+                [
+                    ("Главная", "https://makarova.es/"),
+                    ("Блог", "https://makarova.es/blog.html"),
+                ]
+            ),
         ],
     }
     (ROOT / "blog.html").write_text(
         page_shell(
-            "Blog | уроки и заметки по испанскому | Елена Макарова",
-            "Обучающие статьи Елены Макаровой об испанском языке: лексика, грамматика и культура Испании.",
+            "Блог | уроки и заметки по испанскому | Елена Макарова",
+            "Обучающие статьи Елены Макаровой об испанском языке: лексика, грамматика, фонетика и культура Испании.",
             "https://makarova.es/blog.html",
             listing_body,
             extra_head=f'<script type="application/ld+json">{json.dumps(listing_ld, ensure_ascii=False)}</script>',
             og_type="website",
+            keywords=SITE_KEYWORDS,
         ),
         encoding="utf-8",
     )
@@ -1170,20 +1319,37 @@ def cmd_build() -> None:
         if index > 0:
             newer = built[index - 1]
             next_link = f'<a href="/blog/{newer["slug"]}.html">{html.escape(newer["title"])} →</a>'
+        article_url = f"https://makarova.es/blog/{article['slug']}.html"
         json_ld = {
             "@context": "https://schema.org",
-            "@type": "BlogPosting",
-            "headline": article["title"],
-            "datePublished": article.get("datetime"),
-            "dateModified": article.get("datetime"),
-            "inLanguage": "ru",
-            "author": {"@type": "Person", "name": "Елена Макарова", "url": "https://makarova.es/"},
-            "image": (
-                [f"https://makarova.es/{src}" for src in article["images"][:3]]
-                or ([og_image] if og_image.endswith(".webp") else [])
-            ),
-            "mainEntityOfPage": f"https://makarova.es/blog/{article['slug']}.html",
-            "isBasedOn": article["url"],
+            "@graph": [
+                {
+                    "@type": "BlogPosting",
+                    "headline": article["title"],
+                    "datePublished": article.get("datetime"),
+                    "dateModified": article.get("datetime"),
+                    "inLanguage": "ru",
+                    "keywords": article_keywords(article["title"]),
+                    "author": {
+                        "@type": "Person",
+                        "name": "Елена Макарова",
+                        "url": "https://makarova.es/",
+                    },
+                    "image": (
+                        [f"https://makarova.es/{src}" for src in article["images"][:3]]
+                        or ([og_image] if og_image.endswith(".webp") else [])
+                    ),
+                    "mainEntityOfPage": article_url,
+                    "isBasedOn": article["url"],
+                },
+                breadcrumb_ld(
+                    [
+                        ("Главная", "https://makarova.es/"),
+                        ("Блог", "https://makarova.es/blog.html"),
+                        (article["title"], article_url),
+                    ]
+                ),
+            ],
         }
         gallery_html = (
             f'<div class="blog-gallery">{"".join(gallery)}</div>' if gallery else ""
@@ -1192,9 +1358,10 @@ def cmd_build() -> None:
         <article class="blog-article">
             <section class="page-hero">
                 <div class="container">
-                    <p><a href="/blog.html">← Blog</a></p>
+                    {breadcrumb_html([("Главная", "/"), ("Блог", "/blog.html"), (article["title"], None)])}
                     <p class="blog-article__meta"><time datetime="{iso_date(article['datetime'])}">{date_ru}</time></p>
                     <h1>{html.escape(article['title'])}</h1>
+                    {AUTHOR_CARD}
                     {CHANNEL_CTA}
                 </div>
             </section>
@@ -1206,6 +1373,7 @@ def cmd_build() -> None:
                         {article_body_html(article, article.get('raw_title') or article['title'])}
                     </div>
                     <p class="blog-article__source">Источник: <a href="{article['url']}" target="_blank" rel="noopener noreferrer">публикация в Telegram от {date_ru}</a></p>
+                    {related_html(related_articles(article, built))}
                     {CHANNEL_CTA}
                     {CONTACT_CTA}
                     <nav class="blog-article__nav" aria-label="Соседние статьи">
@@ -1220,12 +1388,13 @@ def cmd_build() -> None:
         keep_html.add(f"{article['slug']}.html")
         (blog_dir / f"{article['slug']}.html").write_text(
             page_shell(
-                f"{article['title']} | Blog Елены Макаровой",
+                f"{article['title']} | Блог Елены Макаровой",
                 description,
-                f"https://makarova.es/blog/{article['slug']}.html",
+                article_url,
                 body,
                 extra,
                 og_image=og_image,
+                keywords=article_keywords(article["title"]),
             ),
             encoding="utf-8",
         )
