@@ -2,8 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://makarova.es/sitemap.xml
-
-
-
-
-
