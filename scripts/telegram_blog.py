@@ -1077,7 +1077,7 @@ def related_html(articles: list[dict]) -> str:
 
 AUTHOR_CARD = """
                     <aside class="blog-author">
-                        <img src="/avatar.webp" alt="Елена Макарова, преподаватель испанского языка" width="64" height="64">
+                        <img src="/images/avatar.webp" alt="Елена Макарова, преподаватель испанского языка" width="64" height="64">
                         <div>
                             <p class="blog-author__name">Елена Макарова</p>
                             <p>Магистр Университета Севильи, аккредитованный экзаменатор DELE и SIELE.</p>
@@ -1116,8 +1116,8 @@ def page_shell(
     <meta name="twitter:title" content="{html.escape(title)}">
     <meta name="twitter:description" content="{html.escape(description)}">
     <meta name="twitter:image" content="{html.escape(og_image)}">
-    <link rel="stylesheet" href="/styles.css">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/styles.css?v=buttons">
+    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     {FONT_LINKS}
@@ -1147,8 +1147,8 @@ def page_shell(
         <span class="blog-channel-float__title">Канал в Telegram</span>
         <span>@{CHANNEL}</span>
     </a>
-    <script src="/site-header.js" defer></script>
-    <script src="/blog-channel.js" defer></script>
+    <script src="/js/site-header.js" defer></script>
+    <script src="/js/blog-channel.js" defer></script>
 </body>
 </html>
 """
@@ -1255,7 +1255,7 @@ def cmd_build() -> None:
                 {CONTACT_CTA}
             </div>
         </section>
-        <script src="/blog.js" defer></script>
+        <script src="/js/blog.js" defer></script>
     """
     listing_ld = {
         "@context": "https://schema.org",

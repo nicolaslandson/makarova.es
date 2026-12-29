@@ -878,16 +878,26 @@ h1, h2, h3, h4, h5, h6 {
     margin-bottom: 40px;
 }
 
+.final-cta .btn-primary,
+.final-cta .btn-whatsapp {
+    min-height: 56px;
+    padding: 16px 32px;
+    font-size: 1.1rem;
+}
+
 .btn-primary {
-    display: inline-block;
-    padding: 20px 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 16px;
     background: var(--primary);
     color: var(--text-white);
     text-decoration: none;
     border-radius: 999px;
-    font-size: 1.2rem;
+    font-size: 0.95rem;
     font-weight: 600;
-    border: 2px solid rgba(255, 255, 255, 0.35);
+    border: 0;
 }
 
 .btn-primary:hover {
@@ -910,15 +920,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .btn-whatsapp {
-    display: inline-block;
-    padding: 18px 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 16px;
     background: #128c7e;
     color: var(--text-white);
     text-decoration: none;
     border-radius: 999px;
-    font-size: 1.05rem;
+    font-size: 0.95rem;
     font-weight: 600;
-    border: 2px solid rgba(255, 255, 255, 0.28);
+    border: 0;
 }
 
 .btn-whatsapp:hover,
@@ -936,6 +949,21 @@ h1, h2, h3, h4, h5, h6 {
 .page-content .contact-actions,
 .page-hero .contact-actions {
     justify-content: flex-start;
+}
+
+.page-hero .btn-primary,
+.page-hero .btn-whatsapp,
+.page-hero .blog-channel__btn,
+.page-content .btn-primary,
+.page-content .btn-whatsapp,
+.page-content .blog-channel__btn,
+.error-page .btn-primary,
+.error-page .btn-whatsapp {
+    min-height: 40px;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-width: 0;
 }
 
 footer {
@@ -1241,10 +1269,14 @@ footer p {
         font-size: 1.5rem;
     }
 
-    .btn-resource,
-    .btn-primary,
-    .btn-whatsapp {
+    .btn-resource {
         padding: 15px 30px;
+        font-size: 1rem;
+    }
+
+    .final-cta .btn-primary,
+    .final-cta .btn-whatsapp {
+        padding: 14px 24px;
         font-size: 1rem;
     }
 
@@ -1506,19 +1538,20 @@ footer p {
 }
 
 .blog-channel {
-    margin: 18px 0 0;
+    margin: 14px 0 0;
 }
 
 .blog-channel__btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 48px;
-    padding: 12px 22px;
+    min-height: 40px;
+    padding: 8px 16px;
     border-radius: 999px;
     background: var(--primary);
     color: var(--text-white);
-    font-weight: 700;
+    font-size: 0.95rem;
+    font-weight: 600;
     text-decoration: none;
 }
 
@@ -1585,8 +1618,13 @@ footer p {
         grid-template-columns: 1fr;
     }
 
-    .blog-channel__btn {
-        width: 100%;
+    .page-hero .btn-primary,
+    .page-hero .btn-whatsapp,
+    .page-hero .blog-channel__btn,
+    .page-content .btn-primary,
+    .page-content .btn-whatsapp,
+    .page-content .blog-channel__btn {
+        width: auto;
     }
 
     .blog-channel-float {
