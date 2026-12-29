@@ -1,0 +1,938 @@
+#!/usr/bin/env python3
+"""Fetch Telegram posts, group albums, pick educational notes, build the blog."""
+
+from __future__ import annotations
+
+import argparse
+import html
+import json
+import re
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from io import BytesIO
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA_DIR = ROOT / "data" / "telegram"
+EMBED_DIR = DATA_DIR / "embeds"
+MEDIA_DIR = ROOT / "blog" / "media"
+POSTS_PATH = DATA_DIR / "posts.json"
+PUBLICATIONS_PATH = DATA_DIR / "publications.json"
+EDUCATIONAL_PATH = DATA_DIR / "educational.json"
+CHANNEL = "spainprof"
+START_ID = 500
+HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; makarova.es blog importer)"}
+MONTHS_RU = {
+    1: "января",
+    2: "февраля",
+    3: "марта",
+    4: "апреля",
+    5: "мая",
+    6: "июня",
+    7: "июля",
+    8: "августа",
+    9: "сентября",
+    10: "октября",
+    11: "ноября",
+    12: "декабря",
+}
+
+STRONG_PATTERNS = [
+    r"объясн",
+    r"перевод",
+    r"как правильно",
+    r"как перев",
+    r"по-испански",
+    r"означает",
+    r"употребл",
+    r"глагол",
+    r"суффикс",
+    r"граммат",
+    r"лексик",
+    r"спряжен",
+    r"pret[eé]rit",
+    r"subjuntiv",
+    r"se dice",
+    r"cómo se llama",
+    r"как называ",
+    r"выражен",
+    r"поговор",
+    r"в испанском",
+    r"на испанском",
+    r"конструкц",
+]
+SKIP_PATTERNS = [
+    r"записывайтесь",
+    r"набор в группу",
+    r"стоимость занятия",
+]
+# After reviewing posts 500-651: keep teaching notes the heuristic under-scores,
+# and drop diary posts that only mention a translation in passing.
+INCLUDE_IDS = {534, 547, 551, 554, 562, 568, 581, 628, 642, 648}
+EXCLUDE_IDS = {524}
+
+
+class TextExtractor(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.parts: list[str] = []
+        self._href: str | None = None
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attrs_d = dict(attrs)
+        if tag == "br":
+            self.parts.append("\n")
+        elif tag == "a":
+            self._href = attrs_d.get("href")
+        elif tag in {"p", "div"}:
+            self.parts.append("\n")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "a" and self._href:
+            href = self._href
+            if href.startswith("//"):
+                href = "https:" + href
+            visible = "".join(self.parts[-4:])
+            if href not in visible:
+                self.parts.append(f" ({href})")
+            self._href = None
+        elif tag in {"p", "div"}:
+            self.parts.append("\n")
+
+    def handle_data(self, data: str) -> None:
+        self.parts.append(data)
+
+    def text(self) -> str:
+        raw = html.unescape("".join(self.parts))
+        raw = raw.replace("\xa0", " ")
+        raw = re.sub(r"[ \t]+\n", "\n", raw)
+        raw = re.sub(r"\n{3,}", "\n\n", raw)
+        return raw.strip()
+
+
+def fetch_url(url: str) -> bytes:
+    req = urllib.request.Request(url, headers=HEADERS)
+    with urllib.request.urlopen(req, timeout=40) as resp:
+        return resp.read()
+
+
+def fetch_embed(post_id: int, use_cache: bool = True) -> str | None:
+    EMBED_DIR.mkdir(parents=True, exist_ok=True)
+    cache_path = EMBED_DIR / f"{post_id}.html"
+    if use_cache and cache_path.exists():
+        return cache_path.read_text(encoding="utf-8")
+    url = f"https://t.me/{CHANNEL}/{post_id}?embed=1&mode=tme"
+    try:
+        html_text = fetch_url(url).decode("utf-8", "replace")
+    except urllib.error.HTTPError:
+        return None
+    if "tgme_widget_message_error" in html_text or f'data-post="{CHANNEL}/{post_id}"' not in html_text:
+        return None
+    cache_path.write_text(html_text, encoding="utf-8")
+    time.sleep(0.12)
+    return html_text
+
+
+def extract_text(embed_html: str) -> str:
+    match = re.search(
+        r'class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>',
+        embed_html,
+        re.S,
+    )
+    if not match:
+        return ""
+    parser = TextExtractor()
+    parser.feed(match.group(1))
+    return parser.text()
+
+
+def extract_photos(embed_html: str) -> list[dict]:
+    photos = []
+    seen = set()
+    for match in re.finditer(
+        r'<a class="tgme_widget_message_photo_wrap[^"]*"([^>]*)>',
+        embed_html,
+    ):
+        attrs = match.group(1)
+        url_m = re.search(r"background-image:url\('([^']+)'\)", attrs)
+        if not url_m:
+            continue
+        url = url_m.group(1)
+        pid_m = re.search(rf"https://t.me/{CHANNEL}/(\d+)", attrs)
+        pid = int(pid_m.group(1)) if pid_m else None
+        key = pid if pid is not None else url
+        if key in seen:
+            continue
+        seen.add(key)
+        photos.append({"post_id": pid, "url": url})
+    return photos
+
+
+def extract_album_ids(embed_html: str, post_id: int) -> list[int]:
+    ids = [int(x) for x in re.findall(rf"https://t.me/{CHANNEL}/(\d+)\?single", embed_html)]
+    if not ids:
+        return [post_id]
+    return sorted(set(ids))
+
+
+def parse_embed(post_id: int, embed_html: str) -> dict:
+    dt = re.search(r'datetime="([^"]+)"', embed_html)
+    poll_q = re.search(r'class="tgme_widget_message_poll_question">(.*?)</div>', embed_html, re.S)
+    video_thumb = re.search(
+        r'tgme_widget_message_(?:video_thumb|roundvideo_thumb)[^>]*background-image:url\(\'([^\']+)\'\)',
+        embed_html,
+    )
+    link_preview = re.search(r'class="tgme_widget_message_link_preview"[^>]*href="([^"]+)"', embed_html)
+    preview_image = re.search(
+        r'link_preview_right_image[^>]*background-image:url\(\'([^\']+)\'\)',
+        embed_html,
+    )
+    photos = extract_photos(embed_html)
+    album_ids = extract_album_ids(embed_html, post_id)
+    return {
+        "id": post_id,
+        "url": f"https://t.me/{CHANNEL}/{post_id}",
+        "datetime": dt.group(1) if dt else None,
+        "text": extract_text(embed_html),
+        "photos": photos,
+        "album_ids": album_ids,
+        "is_poll": "tgme_widget_message_poll" in embed_html,
+        "poll_question": html.unescape(re.sub("<[^>]+>", "", poll_q.group(1))).strip() if poll_q else None,
+        "is_video": "tgme_widget_message_video" in embed_html or "roundvideo" in embed_html,
+        "video_thumb": video_thumb.group(1) if video_thumb else None,
+        "preview_url": link_preview.group(1) if link_preview else None,
+        "preview_image": preview_image.group(1) if preview_image else None,
+        "missing": False,
+    }
+
+
+def find_latest_id(start_id: int) -> int:
+    latest = start_id
+    miss = 0
+    probe = start_id
+    while miss < 4:
+        html_text = fetch_embed(probe, use_cache=False)
+        if html_text:
+            latest = probe
+            miss = 0
+        else:
+            miss += 1
+        probe += 1
+        if probe > start_id + 400:
+            break
+    return latest
+
+
+def cmd_fetch(start_id: int, end_id: int | None) -> dict:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    latest = end_id or find_latest_id(max(start_id, 640))
+    posts = []
+    for post_id in range(start_id, latest + 1):
+        embed_html = fetch_embed(post_id)
+        if not embed_html:
+            posts.append({"id": post_id, "missing": True})
+            continue
+        posts.append(parse_embed(post_id, embed_html))
+        if post_id % 25 == 0 or post_id == latest:
+            print(f"parsed {post_id}/{latest}")
+    payload = {
+        "channel": CHANNEL,
+        "start_id": start_id,
+        "end_id": latest,
+        "fetched_at": datetime.now(timezone.utc).isoformat(),
+        "posts": posts,
+    }
+    POSTS_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    publications = group_publications(posts)
+    PUBLICATIONS_PATH.write_text(json.dumps(publications, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"saved {len(posts)} posts, {len(publications)} publications, latest={latest}")
+    return payload
+
+
+def group_publications(posts: list[dict]) -> list[dict]:
+    by_id = {p["id"]: p for p in posts if not p.get("missing")}
+    used: set[int] = set()
+    publications = []
+    for post in posts:
+        post_id = post["id"]
+        if post.get("missing") or post_id in used:
+            continue
+        album_ids = [i for i in post.get("album_ids") or [post_id] if i in by_id]
+        if not album_ids:
+            album_ids = [post_id]
+        # Consecutive IDs with the same timestamp belong to one publication.
+        stamp = post.get("datetime")
+        expanded = set(album_ids)
+        for other_id, other in by_id.items():
+            if other_id in expanded:
+                continue
+            if stamp and other.get("datetime") == stamp and min(expanded) - 1 <= other_id <= max(expanded) + 1:
+                expanded.add(other_id)
+        album_ids = sorted(expanded)
+        used.update(album_ids)
+        members = [by_id[i] for i in album_ids if i in by_id]
+        text = next((m["text"] for m in members if m.get("text")), "")
+        photos = []
+        seen_keys = set()
+        photo_source = next((m for m in members if m.get("photos")), members[0])
+        for photo in photo_source.get("photos") or []:
+            key = photo.get("post_id") or photo["url"]
+            if key in seen_keys:
+                continue
+            seen_keys.add(key)
+            photos.append(photo)
+        first = members[0]
+        publications.append(
+            {
+                "id": first["id"],
+                "ids": album_ids,
+                "url": first["url"],
+                "datetime": first.get("datetime"),
+                "text": text,
+                "photos": photos,
+                "is_poll": any(m.get("is_poll") for m in members),
+                "poll_question": next((m.get("poll_question") for m in members if m.get("poll_question")), None),
+                "is_video": any(m.get("is_video") for m in members),
+                "video_thumb": next((m.get("video_thumb") for m in members if m.get("video_thumb")), None),
+                "preview_url": next((m.get("preview_url") for m in members if m.get("preview_url")), None),
+                "preview_image": next((m.get("preview_image") for m in members if m.get("preview_image")), None),
+            }
+        )
+    return publications
+
+
+def educational_score(pub: dict) -> tuple[int, list[str]]:
+    reasons: list[str] = []
+    text = (pub.get("text") or "").strip()
+    lower = text.lower()
+    score = 0
+    if pub.get("is_poll"):
+        return -10, ["опрос"]
+    if len(text) < 80:
+        return -5, ["мало текста"]
+    if any(re.search(pat, lower) for pat in SKIP_PATTERNS):
+        return -8, ["служебный пост"]
+    hits = [pat for pat in STRONG_PATTERNS if re.search(pat, lower)]
+    if hits:
+        score += min(4, len(hits) + 1)
+        reasons.append("обучающие маркеры")
+    if re.search(
+        r"(?:^|\n)\s*(?:[¡¿])?(?:Los |Las |El |La |Un |Una )?[A-Za-zÁÉÍÓÚÜÑáéíóúüñ][\wáéíóúüñ' ]{1,40}\s*[-–—:]\s*[А-Яа-яЁё]",
+        text,
+    ):
+        score += 3
+        reasons.append("испанское слово с пояснением")
+    if re.search(r"(традиц|отмечается|принято|культурн)", lower) and re.search(
+        r"[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]{4,}", text
+    ):
+        score += 2
+        reasons.append("культурное пояснение")
+    if pub.get("id") == 630:
+        score += 5
+        reasons.append("эталон обучающей публикации")
+    if score < 3:
+        reasons.append("мало обучающих признаков")
+    return score, reasons
+
+
+def cmd_classify() -> list[dict]:
+    publications = json.loads(PUBLICATIONS_PATH.read_text(encoding="utf-8"))
+    educational_posts = []
+    report = []
+    for pub in publications:
+        score, reasons = educational_score(pub)
+        is_educational = pub["id"] in INCLUDE_IDS or (score >= 4 and pub["id"] not in EXCLUDE_IDS)
+        if pub["id"] in INCLUDE_IDS:
+            reasons = reasons + ["отобрано при разборе обучающих публикаций"]
+        if pub["id"] in EXCLUDE_IDS:
+            reasons = reasons + ["дневниковый пост, не учебная заметка"]
+        item = {
+            **pub,
+            "score": score,
+            "reasons": reasons,
+            "educational": is_educational,
+        }
+        report.append(
+            {
+                "id": pub["id"],
+                "ids": pub["ids"],
+                "score": score,
+                "educational": item["educational"],
+                "reasons": reasons,
+                "preview": (pub.get("text") or pub.get("poll_question") or "")[:140],
+            }
+        )
+        if item["educational"]:
+            educational_posts.append(item)
+    EDUCATIONAL_PATH.write_text(json.dumps(educational_posts, ensure_ascii=False, indent=2), encoding="utf-8")
+    (DATA_DIR / "classify_report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"educational publications: {len(educational_posts)} / {len(publications)}")
+    return educational_posts
+
+
+def slugify(text: str, post_id: int) -> str:
+    mapping = {
+        "а": "a", "б": "b", "в": "v", "г": "g", "д": "d", "е": "e", "ё": "e", "ж": "zh",
+        "з": "z", "и": "i", "й": "j", "к": "k", "л": "l", "м": "m", "н": "n", "о": "o",
+        "п": "p", "р": "r", "с": "s", "т": "t", "у": "u", "ф": "f", "х": "h", "ц": "c",
+        "ч": "ch", "ш": "sh", "щ": "sch", "ъ": "", "ы": "y", "ь": "", "э": "e", "ю": "yu",
+        "я": "ya",
+        "á": "a", "é": "e", "í": "i", "ó": "o", "ú": "u", "ü": "u", "ñ": "n",
+        "Á": "a", "É": "e", "Í": "i", "Ó": "o", "Ú": "u", "Ü": "u", "Ñ": "n",
+    }
+    raw = text.lower()
+    raw = "".join(mapping.get(ch, ch) for ch in raw)
+    raw = re.sub(r"[^a-z0-9]+", "-", raw).strip("-")
+    raw = raw[:48].strip("-") or "zametka"
+    return f"{post_id}-{raw}"
+
+
+def make_title(text: str, post_id: int) -> str:
+    lines = [re.sub(r"\s+", " ", line).strip(" -•\t") for line in text.splitlines()]
+    lines = [line for line in lines if line]
+    if not lines:
+        return f"Заметка {post_id}"
+    title = lines[0]
+    title = re.sub(r"^[^\wА-Яа-яЁёA-Za-z¿¡]+", "", title).strip()
+    if title.endswith(":") and len(lines) > 1:
+        title = re.sub(r"^[^\wА-Яа-яЁёA-Za-z¿¡]+", "", lines[1]).strip()
+    if len(title) > 90:
+        cut = title[:87].rsplit(" ", 1)[0]
+        title = (cut or title[:87]).rstrip(".,;:") + "…"
+    return title or f"Заметка {post_id}"
+
+
+def format_date_ru(iso_dt: str) -> str:
+    dt = datetime.fromisoformat(iso_dt.replace("Z", "+00:00"))
+    return f"{dt.day} {MONTHS_RU[dt.month]} {dt.year}"
+
+
+def iso_date(iso_dt: str) -> str:
+    return iso_dt[:10]
+
+
+def download_image(url: str, dest: Path) -> bool:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if dest.exists() and dest.stat().st_size > 0:
+        return True
+    try:
+        data = fetch_url(url)
+        image = Image.open(BytesIO(data)).convert("RGB")
+        image.thumbnail((1400, 1400))
+        image.save(dest, "WEBP", quality=82, method=6)
+        time.sleep(0.05)
+        return True
+    except Exception as exc:
+        print("image failed", url, exc)
+        return False
+
+
+YOUTUBE_ID_RE = re.compile(
+    r"(?:https?://)?(?:www\.)?(?:youtube\.com/(?:watch\?v=|embed/|shorts/)|youtu\.be/)([A-Za-z0-9_-]{11})"
+)
+URL_RE = re.compile(r"https?://[^\s<>\"']+")
+LIST_ITEM_RE = re.compile(
+    r"^(?:[-•*]\s+|\d+[.)]\s+|[0-9]\uFE0F?\u20E3\s*)"
+)
+ORDERED_ITEM_RE = re.compile(r"^(?:\d+[.)]\s+|[0-9]\uFE0F?\u20E3\s*)")
+
+
+class TelegramMarkupParser(HTMLParser):
+    """Turn Telegram widget markup into clean article HTML fragments."""
+
+    TAG_MAP = {
+        "b": "strong",
+        "strong": "strong",
+        "i": "em",
+        "em": "em",
+        "u": "u",
+        "s": "s",
+        "code": "code",
+        "pre": "pre",
+        "blockquote": "blockquote",
+    }
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.parts: list[str] = []
+        self.stack: list[str] = []
+        self.skip_emoji = 0
+        self.link_href: str | None = None
+        self.link_parts: list[str] = []
+
+    def _emit(self, value: str) -> None:
+        if self.link_href is not None:
+            self.link_parts.append(value)
+        else:
+            self.parts.append(value)
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attrs_d = dict(attrs)
+        classes = attrs_d.get("class") or ""
+        if tag == "tg-emoji":
+            return
+        if tag == "i" and "emoji" in classes:
+            self.skip_emoji += 1
+            return
+        if self.skip_emoji:
+            return
+        if tag == "br":
+            self._emit("<br>")
+            return
+        if tag == "a":
+            href = html.unescape(attrs_d.get("href") or "")
+            href = html.unescape(href)
+            if href.startswith("//"):
+                href = "https:" + href
+            self.link_href = href
+            self.link_parts = []
+            return
+        mapped = self.TAG_MAP.get(tag)
+        if mapped:
+            self._emit(f"<{mapped}>")
+            self.stack.append(mapped)
+        elif tag in {"p", "div"}:
+            self._emit("<br>")
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "tg-emoji":
+            return
+        if tag == "i" and self.skip_emoji:
+            self.skip_emoji -= 1
+            return
+        if self.skip_emoji:
+            return
+        if tag == "a" and self.link_href is not None:
+            href = self.link_href
+            label = "".join(self.link_parts).strip() or href
+            self.link_href = None
+            self.link_parts = []
+            safe_href = html.escape(href, quote=True)
+            self.parts.append(
+                f'<a href="{safe_href}" target="_blank" rel="noopener noreferrer">{label}</a>'
+            )
+            return
+        mapped = self.TAG_MAP.get(tag)
+        if mapped and self.stack and self.stack[-1] == mapped:
+            self.stack.pop()
+            self._emit(f"</{mapped}>")
+        elif tag in {"p", "div"}:
+            self._emit("<br>")
+
+    def handle_data(self, data: str) -> None:
+        self._emit(html.escape(data))
+
+    def html(self) -> str:
+        raw = "".join(self.parts)
+        raw = raw.replace("\xa0", " ")
+        raw = re.sub(r"(?:<br>\s*){3,}", "<br><br>", raw)
+        return raw.strip()
+
+
+def extract_message_html(embed_html: str) -> str:
+    matches = re.findall(
+        r'class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>',
+        embed_html,
+        re.S,
+    )
+    if not matches:
+        return ""
+    return max(matches, key=len)
+
+
+def youtube_embed(video_id: str, title: str) -> str:
+    safe_title = html.escape(title or "Видео YouTube")
+    return (
+        f'<figure class="blog-video">'
+        f'<iframe src="https://www.youtube.com/embed/{video_id}" title="{safe_title}" '
+        f'loading="lazy" referrerpolicy="strict-origin-when-cross-origin" '
+        f'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
+        f"allowfullscreen></iframe></figure>"
+    )
+
+
+def link_label(url: str) -> str:
+    host = re.sub(r"^https?://(www\.)?", "", url).split("/")[0]
+    if "youtu" in host:
+        return "Смотреть на YouTube"
+    if "spotify.com" in host:
+        return "Слушать на Spotify"
+    if host.endswith("ok.ru"):
+        return "Смотреть видео"
+    if host.endswith("t.me"):
+        return "Открыть в Telegram"
+    return host
+
+
+def autolink_text(fragment: str) -> str:
+    pieces = re.split(r"(<a\b[^>]*>.*?</a>)", fragment, flags=re.S)
+    out = []
+    for piece in pieces:
+        if piece.startswith("<a"):
+            out.append(piece)
+            continue
+
+        def replace_url(match: re.Match[str]) -> str:
+            url = match.group(0).rstrip(").,;]")
+            trailing = match.group(0)[len(url) :]
+            href = html.escape(url, quote=True)
+            return (
+                f'<a href="{href}" target="_blank" rel="noopener noreferrer">{html.escape(link_label(url))}</a>'
+                f"{trailing}"
+            )
+
+        out.append(URL_RE.sub(replace_url, piece))
+    return "".join(out)
+
+
+def strip_tags(fragment: str) -> str:
+    text = re.sub(r"<br\s*/?>", "\n", fragment)
+    text = re.sub(r"<[^>]+>", "", text)
+    return html.unescape(text).strip()
+
+
+def youtube_ids_in(fragment: str) -> list[str]:
+    ids = YOUTUBE_ID_RE.findall(html.unescape(fragment))
+    hrefs = re.findall(r'href="([^"]+)"', fragment)
+    for href in hrefs:
+        ids.extend(YOUTUBE_ID_RE.findall(html.unescape(href)))
+    return list(dict.fromkeys(ids))
+
+
+def is_media_only(fragment: str) -> bool:
+    plain = strip_tags(fragment)
+    leftover = YOUTUBE_ID_RE.sub("", plain)
+    leftover = URL_RE.sub("", leftover)
+    leftover = re.sub(r"Смотреть на YouTube", "", leftover)
+    return bool(youtube_ids_in(fragment)) and not leftover.strip(" \n-–—:()[]")
+
+
+def render_lines(lines: list[str], title: str) -> str:
+    html_blocks: list[str] = []
+    list_items: list[str] = []
+    list_ordered = False
+
+    def flush_list() -> None:
+        nonlocal list_items, list_ordered
+        if not list_items:
+            return
+        tag = "ol" if list_ordered else "ul"
+        html_blocks.append(f"<{tag}>\n" + "\n".join(list_items) + f"\n</{tag}>")
+        list_items = []
+        list_ordered = False
+
+    for line in lines:
+        line = line.strip()
+        if not strip_tags(line):
+            continue
+        if is_media_only(line):
+            flush_list()
+            html_blocks.extend(youtube_embed(video_id, title) for video_id in youtube_ids_in(line))
+            continue
+        visible = strip_tags(line)
+        if LIST_ITEM_RE.match(visible):
+            ordered = bool(ORDERED_ITEM_RE.match(visible))
+            if list_items and ordered != list_ordered:
+                flush_list()
+            list_ordered = ordered
+            item_html = LIST_ITEM_RE.sub("", line, count=1).strip()
+            if item_html == line:
+                item_html = html.escape(LIST_ITEM_RE.sub("", visible, count=1).strip())
+            list_items.append(f"<li>{autolink_text(item_html)}</li>")
+            continue
+        flush_list()
+        youtube_ids = youtube_ids_in(line)
+        cleaned = re.sub(
+            r'<a href="[^"]*(?:youtu\.be|youtube\.com)[^"]*"[^>]*>.*?</a>',
+            "",
+            line,
+            flags=re.S,
+        )
+        cleaned = YOUTUBE_ID_RE.sub("", cleaned)
+        cleaned = re.sub(r"(?:<br>\s*)+$", "", cleaned).strip()
+        if strip_tags(cleaned):
+            html_blocks.append(f"<p>{autolink_text(cleaned)}</p>")
+        html_blocks.extend(youtube_embed(video_id, title) for video_id in youtube_ids)
+    flush_list()
+    return "\n".join(html_blocks)
+
+
+def telegram_html_to_article(raw_html: str, title: str = "") -> str:
+    if not raw_html:
+        return ""
+    parser = TelegramMarkupParser()
+    parser.feed(raw_html)
+    markup = parser.html()
+    chunks = re.split(r"(<blockquote>.*?</blockquote>)", markup, flags=re.S)
+    html_blocks: list[str] = []
+    title_norm = re.sub(r"\s+", " ", title).strip().lower()
+    first_text = True
+    for chunk in chunks:
+        chunk = chunk.strip()
+        if not chunk:
+            continue
+        if chunk.startswith("<blockquote>"):
+            inner = re.sub(r"^<blockquote>|</blockquote>$", "", chunk).strip()
+            inner = re.sub(r"(?:<br>\s*)+", "<br>", inner).strip()
+            if strip_tags(inner):
+                html_blocks.append(f"<blockquote>{autolink_text(inner)}</blockquote>")
+            first_text = False
+            continue
+        lines = [line.strip() for line in re.split(r"<br>", chunk) if strip_tags(line)]
+        if first_text and lines and title_norm:
+            first_plain = re.sub(r"\s+", " ", strip_tags(lines[0])).strip()
+            first_cmp = re.sub(r"^[^\wА-Яа-яЁёA-Za-z¿¡]+", "", first_plain).strip().lower()
+            if first_cmp == title_norm or title_norm.startswith(first_cmp[:48]) or first_cmp.startswith(title_norm[:48]):
+                lines = lines[1:]
+            first_text = False
+        rendered = render_lines(lines, title)
+        if rendered:
+            html_blocks.append(rendered)
+    return "\n".join(html_blocks)
+
+
+def text_to_html(text: str, title: str = "") -> str:
+    escaped = html.escape(text).replace("\n", "<br>")
+    return telegram_html_to_article(escaped, title)
+
+
+def article_body_html(article: dict, title: str) -> str:
+    embed_html = fetch_embed(article["id"])
+    raw_html = extract_message_html(embed_html or "")
+    if raw_html:
+        return telegram_html_to_article(raw_html, title)
+    return text_to_html(article.get("text") or "", title)
+
+
+def page_shell(title: str, description: str, canonical: str, body: str, extra_head: str = "") -> str:
+    return f"""<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{html.escape(title)}</title>
+    <meta name="description" content="{html.escape(description)}">
+    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="canonical" href="{canonical}">
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="{html.escape(title)}">
+    <meta property="og:description" content="{html.escape(description)}">
+    <meta property="og:url" content="{canonical}">
+    <meta property="og:image" content="https://makarova.es/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{html.escape(title)}">
+    <meta name="twitter:image" content="https://makarova.es/og.jpg">
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    {extra_head}
+</head>
+<body>
+    <main>
+        {body}
+    </main>
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Elena Makarova - Español con ELE</p>
+            <p class="footer-links">
+                <a href="/">Главная</a>
+                <a href="/blog.html">Blog</a>
+                <a href="/dele-siele.html">DELE и SIELE</a>
+                <a href="/razgovornyj-ispanskij.html">Разговорный испанский</a>
+                <a href="/privacy.html">Конфиденциальность</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
+"""
+
+
+def cmd_build() -> None:
+    articles = json.loads(EDUCATIONAL_PATH.read_text(encoding="utf-8"))
+    articles.sort(key=lambda item: item.get("datetime") or "", reverse=True)
+    blog_dir = ROOT / "blog"
+    blog_dir.mkdir(parents=True, exist_ok=True)
+    MEDIA_DIR.mkdir(parents=True, exist_ok=True)
+
+    built = []
+    for article in articles:
+        title = make_title(article.get("text") or "", article["id"])
+        slug = slugify(title, article["id"])
+        images = []
+        sources = list(article.get("photos") or [])
+        if not sources and article.get("video_thumb"):
+            sources = [{"post_id": article["id"], "url": article["video_thumb"]}]
+        if not sources and article.get("preview_image"):
+            sources = [{"post_id": article["id"], "url": article["preview_image"]}]
+        for index, photo in enumerate(sources, start=1):
+            filename = f"{article['id']}-{index}.webp"
+            dest = MEDIA_DIR / filename
+            if download_image(photo["url"], dest):
+                images.append(f"blog/media/{filename}")
+        built.append({**article, "title": title, "slug": slug, "images": images})
+
+    cards = []
+    for article in built:
+        date_ru = format_date_ru(article["datetime"]) if article.get("datetime") else ""
+        excerpt = re.sub(r"\s+", " ", article.get("text") or "")[:220].rstrip() + "…"
+        thumb = article["images"][0] if article["images"] else "og.jpg"
+        cards.append(
+            f"""
+            <article class="blog-card">
+                <a class="blog-card__media" href="/blog/{article['slug']}.html">
+                    <img src="/{thumb}" alt="{html.escape(article['title'])}" width="640" height="400" loading="lazy">
+                </a>
+                <div class="blog-card__body">
+                    <time datetime="{iso_date(article['datetime'])}">{date_ru}</time>
+                    <h2><a href="/blog/{article['slug']}.html">{html.escape(article['title'])}</a></h2>
+                    <p>{html.escape(excerpt)}</p>
+                    <a class="blog-card__more" href="/blog/{article['slug']}.html">Читать статью</a>
+                </div>
+            </article>
+            """
+        )
+
+    listing_body = f"""
+        <section class="page-hero">
+            <div class="container">
+                <p><a href="/">← На главную</a></p>
+                <h1>Blog</h1>
+                <p>Обучающие заметки Елены Макаровой об испанском языке.</p>
+            </div>
+        </section>
+        <section class="page-content">
+            <div class="container blog-list">
+                {''.join(cards) if cards else '<p>Пока нет статей.</p>'}
+            </div>
+        </section>
+    """
+    (ROOT / "blog.html").write_text(
+        page_shell(
+            "Blog | уроки и заметки по испанскому | Елена Макарова",
+            "Обучающие статьи Елены Макаровой об испанском языке: лексика, грамматика и культура Испании.",
+            "https://makarova.es/blog.html",
+            listing_body,
+        ),
+        encoding="utf-8",
+    )
+
+    for index, article in enumerate(built):
+        date_ru = format_date_ru(article["datetime"]) if article.get("datetime") else ""
+        description = re.sub(r"\s+", " ", article.get("text") or article["title"])[:160]
+        gallery = []
+        for img_i, src in enumerate(article["images"], start=1):
+            gallery.append(
+                f'<img src="/{src}" alt="{html.escape(article["title"])} — фото {img_i}" width="1200" height="800" loading="{"eager" if img_i == 1 else "lazy"}">'
+            )
+        prev_link = ""
+        next_link = ""
+        if index + 1 < len(built):
+            older = built[index + 1]
+            prev_link = f'<a href="/blog/{older["slug"]}.html">← {html.escape(older["title"])}</a>'
+        if index > 0:
+            newer = built[index - 1]
+            next_link = f'<a href="/blog/{newer["slug"]}.html">{html.escape(newer["title"])} →</a>'
+        json_ld = {
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            "headline": article["title"],
+            "datePublished": article.get("datetime"),
+            "dateModified": article.get("datetime"),
+            "inLanguage": "ru",
+            "author": {"@type": "Person", "name": "Елена Макарова", "url": "https://makarova.es/"},
+            "image": [f"https://makarova.es/{src}" for src in article["images"][:3]],
+            "mainEntityOfPage": f"https://makarova.es/blog/{article['slug']}.html",
+            "isBasedOn": article["url"],
+        }
+        body = f"""
+        <article class="blog-article">
+            <section class="page-hero">
+                <div class="container">
+                    <p><a href="/blog.html">← Blog</a></p>
+                    <p class="blog-article__meta"><time datetime="{iso_date(article['datetime'])}">{date_ru}</time></p>
+                    <h1>{html.escape(article['title'])}</h1>
+                </div>
+            </section>
+            <section class="page-content">
+                <div class="container">
+                    <div class="blog-gallery">
+                        {''.join(gallery)}
+                    </div>
+                    <div class="blog-article__text">
+                        {article_body_html(article, article['title'])}
+                    </div>
+                    <p class="blog-article__source">Источник: <a href="{article['url']}" target="_blank" rel="noopener noreferrer">публикация в Telegram от {date_ru}</a></p>
+                    <nav class="blog-article__nav" aria-label="Соседние статьи">
+                        {prev_link}
+                        {next_link}
+                    </nav>
+                </div>
+            </section>
+        </article>
+        """
+        extra = f'<script type="application/ld+json">{json.dumps(json_ld, ensure_ascii=False)}</script>'
+        (blog_dir / f"{article['slug']}.html").write_text(
+            page_shell(
+                f"{article['title']} | Blog Елены Макаровой",
+                description,
+                f"https://makarova.es/blog/{article['slug']}.html",
+                body,
+                extra,
+            ),
+            encoding="utf-8",
+        )
+
+    sitemap_urls = [
+        ("https://makarova.es/", "2026-12-29", "weekly", "1.0"),
+        ("https://makarova.es/blog.html", datetime.now(timezone.utc).date().isoformat(), "weekly", "0.9"),
+        ("https://makarova.es/dele-siele.html", "2026-12-29", "monthly", "0.8"),
+        ("https://makarova.es/razgovornyj-ispanskij.html", "2026-12-29", "monthly", "0.8"),
+        ("https://makarova.es/privacy.html", "2026-12-29", "yearly", "0.3"),
+    ]
+    for article in built:
+        sitemap_urls.append(
+            (
+                f"https://makarova.es/blog/{article['slug']}.html",
+                iso_date(article["datetime"]) if article.get("datetime") else "2026-12-29",
+                "monthly",
+                "0.7",
+            )
+        )
+    sitemap = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for loc, lastmod, freq, priority in sitemap_urls:
+        sitemap.append("  <url>")
+        sitemap.append(f"    <loc>{loc}</loc>")
+        sitemap.append(f"    <lastmod>{lastmod}</lastmod>")
+        sitemap.append(f"    <changefreq>{freq}</changefreq>")
+        sitemap.append(f"    <priority>{priority}</priority>")
+        sitemap.append("  </url>")
+    sitemap.append("</urlset>")
+    (ROOT / "sitemap.xml").write_text("\n".join(sitemap) + "\n", encoding="utf-8")
+    (DATA_DIR / "articles.json").write_text(json.dumps(built, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"built {len(built)} articles")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Import educational Telegram posts into the blog")
+    parser.add_argument("command", choices=["fetch", "classify", "build", "all"])
+    parser.add_argument("--start", type=int, default=START_ID)
+    parser.add_argument("--end", type=int, default=None)
+    args = parser.parse_args()
+    if args.command in {"fetch", "all"}:
+        cmd_fetch(args.start, args.end)
+    if args.command in {"classify", "all"}:
+        cmd_classify()
+    if args.command in {"build", "all"}:
+        cmd_build()
+
+
+if __name__ == "__main__":
+    main()
