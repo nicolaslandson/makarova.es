@@ -1108,7 +1108,6 @@ def page_shell(
     <meta name="robots" content="index,follow,max-image-preview:large">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="google-adsense-account" content="ca-pub-5100942967593669">
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5100942967593669" crossorigin="anonymous"></script>
     <link rel="canonical" href="{canonical}">
     <meta property="og:type" content="{og_type}">
     <meta property="og:locale" content="ru_RU">
@@ -1158,7 +1157,7 @@ def page_shell(
     </a>
     <script src="/js/site-header.js" defer></script>
     <script src="/js/blog-channel.js" defer></script>
-    <script src="/js/cookie-settings.js" defer></script>
+    <script src="/js/cookie-settings.js?v=consent" defer></script>
 </body>
 </html>
 """
