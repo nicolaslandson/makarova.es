@@ -1641,6 +1641,14 @@ footer p {
     padding-top: 36px;
 }
 
+.page-content h1 {
+    margin-bottom: 16px;
+}
+
+.page-content a {
+    color: var(--primary);
+}
+
 .footer-socials {
     display: flex;
     justify-content: center;

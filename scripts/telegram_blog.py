@@ -55,6 +55,8 @@ SITE_HEADER = f"""
             <nav class="site-header__nav" id="site-nav" aria-label="Основное меню">
                 <a href="/">Главная</a>
                 <a href="/blog.html">Блог</a>
+                <a href="/about/">Обо мне</a>
+                <a href="/contact/">Контакты</a>
                 <a href="/dele-siele.html">DELE и SIELE</a>
                 <a class="site-header__cta" href="{TELEGRAM_LESSONS}" target="_blank" rel="noopener noreferrer">Записаться</a>
             </nav>
@@ -1105,6 +1107,8 @@ def page_shell(
     <meta name="keywords" content="{html.escape(keywords)}">
     <meta name="robots" content="index,follow,max-image-preview:large">
     <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="google-adsense-account" content="ca-pub-5100942967593669">
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5100942967593669" crossorigin="anonymous"></script>
     <link rel="canonical" href="{canonical}">
     <meta property="og:type" content="{og_type}">
     <meta property="og:locale" content="ru_RU">
@@ -1116,8 +1120,8 @@ def page_shell(
     <meta name="twitter:title" content="{html.escape(title)}">
     <meta name="twitter:description" content="{html.escape(description)}">
     <meta name="twitter:image" content="{html.escape(og_image)}">
-    <link rel="stylesheet" href="/css/styles.css?v=buttons">
-    <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/styles.css?v=legal">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     {FONT_LINKS}
@@ -1134,12 +1138,17 @@ def page_shell(
             <p class="footer-links">
                 <a href="/">Главная</a>
                 <a href="/blog.html">Блог</a>
+                <a href="/about/">Обо мне</a>
+                <a href="/contact/">Контакты</a>
                 <a href="{TELEGRAM_LESSONS}" target="_blank" rel="noopener noreferrer">Telegram для записи</a>
                 <a href="{WHATSAPP_URL}" target="_blank" rel="noopener noreferrer">WhatsApp {WHATSAPP_LABEL}</a>
                 <a href="{CHANNEL_URL}" target="_blank" rel="noopener noreferrer">Telegram @{CHANNEL}</a>
                 <a href="/dele-siele.html">DELE и SIELE</a>
                 <a href="/razgovornyj-ispanskij.html">Разговорный испанский</a>
-                <a href="/privacy.html">Конфиденциальность</a>
+                <a href="/privacy/">Конфиденциальность</a>
+                <a href="/cookies/">Cookie</a>
+                <a href="/legal/">Правовая информация</a>
+                <a class="js-cookie-settings" href="/cookies/">Настройки cookie</a>
             </p>
         </div>
     </footer>
@@ -1149,6 +1158,7 @@ def page_shell(
     </a>
     <script src="/js/site-header.js" defer></script>
     <script src="/js/blog-channel.js" defer></script>
+    <script src="/js/cookie-settings.js" defer></script>
 </body>
 </html>
 """
@@ -1404,7 +1414,11 @@ def cmd_build() -> None:
         ("https://makarova.es/blog.html", datetime.now(timezone.utc).date().isoformat(), "weekly", "0.9"),
         ("https://makarova.es/dele-siele.html", "2026-12-29", "monthly", "0.8"),
         ("https://makarova.es/razgovornyj-ispanskij.html", "2026-12-29", "monthly", "0.8"),
-        ("https://makarova.es/privacy.html", "2026-12-29", "yearly", "0.3"),
+        ("https://makarova.es/about/", "2026-12-29", "yearly", "0.4"),
+        ("https://makarova.es/contact/", "2026-12-29", "yearly", "0.4"),
+        ("https://makarova.es/privacy/", "2026-12-29", "yearly", "0.3"),
+        ("https://makarova.es/cookies/", "2026-12-29", "yearly", "0.3"),
+        ("https://makarova.es/legal/", "2026-12-29", "yearly", "0.3"),
     ]
     for article in built:
         sitemap_urls.append(
