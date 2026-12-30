@@ -1,5 +1,5 @@
 (function () {
-    var GTM_ID = "GTM-MK5ZKZQN";
+    var GTM_ID = "GTM-KX5QQXWF";
     var KEY = "cookieConsent";
     var VER_KEY = "cookieConsentV";
     var VER = "2";
