@@ -1101,6 +1101,7 @@ def page_shell(
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <script src="/js/analytics.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{html.escape(title)}</title>
     <meta name="description" content="{html.escape(description)}">
@@ -1127,6 +1128,7 @@ def page_shell(
     {extra_head}
 </head>
 <body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MK5ZKZQN" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     {SITE_HEADER}
     <main>
         {body}
@@ -1157,7 +1159,7 @@ def page_shell(
     </a>
     <script src="/js/site-header.js" defer></script>
     <script src="/js/blog-channel.js" defer></script>
-    <script src="/js/cookie-settings.js?v=consent" defer></script>
+    <script src="/js/cookie-settings.js?v=analytics" defer></script>
 </body>
 </html>
 """

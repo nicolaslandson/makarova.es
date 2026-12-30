@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
+    <script src="/js/analytics.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Конфиденциальность | Español con ELE</title>
     <meta name="description" content="Как makarova.es обрабатывает данные, использует cookie Google и показывает рекламу.">
@@ -20,6 +21,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MK5ZKZQN" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <header class="site-header">
         <div class="container site-header__inner">
             <a class="site-header__brand" href="/">Elena Makarova<span>Español con ELE</span></a>
@@ -69,7 +71,7 @@
                 <li>Видео YouTube загружается только после нажатия кнопки просмотра.</li>
                 <li>Кнопки записи ведут в Telegram и WhatsApp, разговорник открывается в Google Drive.</li>
                 <li>В блоге публикуются открытые обучающие заметки из Telegram-канала @spainprof.</li>
-                <li>Отдельная аналитика GA4 на сайте сейчас не подключена.</li>
+                <li>Сайт загружает Google Tag Manager. Аналитические cookie Google включаются только после согласия посетителя, чтобы считать посещения страниц.</li>
             </ul>
             <h2>Реклама Google и cookie</h2>
             <p>На сайте может показываться реклама Google AdSense. Сторонние поставщики, включая Google, используют файлы cookie для показа объявлений на основе предыдущих посещений этого и других сайтов.</p>
@@ -79,7 +81,7 @@
                 <li><a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer">Страница отказа NAI / DAA</a></li>
                 <li><a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Как Google использует данные партнёрских сайтов</a></li>
             </ul>
-            <p>При первом визите сайт показывает своё окно согласия на cookie. Для посетителей из Европейской экономической зоны, Великобритании и Швейцарии выбор по рекламным cookie запрашивается через сертифицированное сообщение Google Privacy &amp; Messaging. Подробнее о категориях cookie — на странице <a href="/cookies/">Cookie</a>.</p>
+            <p>При первом визите сайт показывает своё окно согласия на cookie. Аналитические cookie включаются только после согласия. Для посетителей из Европейской экономической зоны, Великобритании и Швейцарии выбор по рекламным cookie запрашивается через сертифицированное сообщение Google Privacy &amp; Messaging. Подробнее о категориях cookie — на странице <a href="/cookies/">Cookie</a>.</p>
             <h2>Связь</h2>
             <p>По вопросам занятий и данных сайта пишите в Telegram: <a href="https://t.me/Elena_profe_de_ele" target="_blank" rel="noopener noreferrer">@Elena_profe_de_ele</a> или в WhatsApp: <a href="https://wa.me/34610036712" target="_blank" rel="noopener noreferrer">+34 610 03 67 12</a>. Другие способы связи указаны на странице <a href="/contact/">Контакты</a>.</p>
         
@@ -105,6 +107,6 @@
         </div>
     </footer>
     <script src="/js/site-header.js" defer></script>
-    <script src="/js/cookie-settings.js?v=consent" defer></script>
+    <script src="/js/cookie-settings.js?v=analytics" defer></script>
 </body>
 </html>

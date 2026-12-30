@@ -1,7 +1,7 @@
 (function () {
     var KEY = "cookieConsent";
     var VER_KEY = "cookieConsentV";
-    var VER = "1";
+    var VER = "2";
     var CMP_PUB = "pub-5100942967593669";
     var ADSENSE_CLIENT = "ca-pub-5100942967593669";
     var CMP_WAIT_MS = 8000;
@@ -23,13 +23,15 @@
     var tcfPurpose7LI = false;
 
     var copy = {
-        text: "Мы используем необходимые cookie, чтобы сайт работал и запоминал ваш выбор. В ЕЭЗ, Великобритании и Швейцарии согласие на рекламные cookie запрашивает сообщение Google. Если это сообщение недоступно, реклама не загружается. За пределами этих регионов можно также принять рекламные cookie Google AdSense.",
-        textAds: "Мы используем необходимые cookie и рекламные cookie Google AdSense. Можно принять все, оставить только необходимые или настроить их отдельно.",
+        text: "Мы используем необходимые cookie, чтобы сайт работал, и аналитические cookie Google. В ЕЭЗ, Великобритании и Швейцарии согласие на рекламные cookie запрашивает сообщение Google. Если это сообщение недоступно, реклама не загружается. За пределами этих регионов можно также принять рекламные cookie Google AdSense.",
+        textAds: "Мы используем необходимые cookie, аналитические cookie Google и рекламные cookie Google AdSense. Можно принять все, оставить только необходимые или настроить их отдельно.",
         accept: "Принять все",
-        acceptNecessary: "Понятно",
+        acceptAnalytics: "Принять аналитику",
         necessary: "Только необходимые",
         configure: "Настроить cookie",
         back: "Назад",
+        analytics: "Аналитические cookie (Google)",
+        analyticsHint: "Помогают понять, как пользуются сайтом. Без них сайт продолжает работать.",
         ads: "Рекламные cookie (Google AdSense)",
         adsHint: "Разрешают загрузку рекламы Google. Без них сайт продолжает работать, реклама не скачивается.",
         adsCmp: "Рекламные cookie (Google AdSense)",
@@ -56,7 +58,7 @@
         } catch (err) {
             return "";
         }
-        if (choice === "all" || choice === "necessary" || choice === "ads") {
+        if (choice === "all" || choice === "necessary" || choice === "ads" || choice === "analytics") {
             if (localStorage.getItem(VER_KEY) === VER) {
                 return choice;
             }
@@ -64,8 +66,25 @@
         return "";
     }
 
+    function analyticsAllowed(choice) {
+        return choice === "all" || choice === "analytics";
+    }
+
     function homemadeAdsAllowed(choice) {
         return choice === "all" || choice === "ads";
+    }
+
+    function choiceFrom(analytics, ads) {
+        if (analytics && ads) {
+            return "all";
+        }
+        if (analytics) {
+            return "analytics";
+        }
+        if (ads) {
+            return "ads";
+        }
+        return "necessary";
     }
 
     function cmpControlsAds() {
@@ -133,11 +152,12 @@
             personalization = true;
         }
         window.gtag("consent", "update", {
-            analytics_storage: "denied",
+            analytics_storage: analyticsAllowed(choice) ? "granted" : "denied",
             ad_storage: consentFlag(storage),
             ad_user_data: consentFlag(userData),
             ad_personalization: consentFlag(personalization)
         });
+        window.__makarovaAnalytics = analyticsAllowed(choice);
     }
 
     function loadAdSense() {
@@ -165,12 +185,13 @@
 
     function apply(choice) {
         var hadAds = !!window.__makarovaAdSense;
+        var hadAnalytics = !!window.__makarovaAnalytics;
         try {
             localStorage.setItem(KEY, choice);
             localStorage.setItem(VER_KEY, VER);
         } catch (err) {}
         hide();
-        if (hadAds && !adsAllowed(choice)) {
+        if ((hadAds && !adsAllowed(choice)) || (hadAnalytics && !analyticsAllowed(choice))) {
             location.reload();
             return;
         }
@@ -214,6 +235,7 @@
             return;
         }
         var choice = stored();
+        var analyticsOn = analyticsAllowed(choice);
         var adsOn = homemadeAdsAllowed(choice);
         var cmpAds = adsUiLocked();
         if (panel === "main") {
@@ -226,11 +248,9 @@
                 "</a></p>" +
                 '<div class="consent-actions">' +
                 '<button type="button" class="primary" data-act="accept">' +
-                (cmpAds ? copy.acceptNecessary : copy.accept) +
+                (cmpAds ? copy.acceptAnalytics : copy.accept) +
                 "</button>" +
-                (cmpAds
-                    ? ""
-                    : '<button type="button" data-act="necessary">' + copy.necessary + "</button>") +
+                '<button type="button" data-act="necessary">' + copy.necessary + "</button>" +
                 '<button type="button" class="consent-link" data-act="configure">' +
                 copy.configure +
                 "</button>" +
@@ -242,6 +262,13 @@
                 copy.necessaryLabel +
                 '</strong><span class="consent-hint">' +
                 copy.necessaryHint +
+                "</span></span></label></div>" +
+                '<div class="consent-opt"><label><input type="checkbox" id="consent-analytics"' +
+                (analyticsOn ? " checked" : "") +
+                "> <span><strong>" +
+                copy.analytics +
+                '</strong><span class="consent-hint">' +
+                copy.analyticsHint +
                 "</span></span></label></div>" +
                 (cmpAds
                     ? '<div class="consent-opt consent-locked"><label><input type="checkbox" disabled' +
@@ -292,7 +319,7 @@
         }
         var act = btn.getAttribute("data-act");
         if (act === "accept") {
-            apply(adsUiLocked() ? "necessary" : "all");
+            apply(adsUiLocked() ? "analytics" : "all");
             return;
         }
         if (act === "necessary") {
@@ -310,9 +337,11 @@
             return;
         }
         if (act === "save") {
+            var analyticsBox = document.getElementById("consent-analytics");
             var adsBox = document.getElementById("consent-ads");
-            var ads = adsUiLocked() ? homemadeAdsAllowed(stored()) : adsBox && adsBox.checked;
-            apply(ads ? "ads" : "necessary");
+            var analytics = analyticsBox && analyticsBox.checked;
+            var ads = adsUiLocked() ? false : adsBox && adsBox.checked;
+            apply(choiceFrom(analytics, ads));
         }
     }
 
@@ -567,7 +596,9 @@
         }
     }
 
-    consentDefault();
+    if (typeof window.gtag !== "function") {
+        consentDefault();
+    }
     loadCMP();
     if (stored()) {
         applyScripts(stored());
