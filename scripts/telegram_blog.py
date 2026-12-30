@@ -1119,7 +1119,7 @@ def page_shell(
     <meta name="twitter:title" content="{html.escape(title)}">
     <meta name="twitter:description" content="{html.escape(description)}">
     <meta name="twitter:image" content="{html.escape(og_image)}">
-    <link rel="stylesheet" href="/css/styles.css?v=legal">
+    <link rel="stylesheet" href="/css/styles.css?v=btns">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">

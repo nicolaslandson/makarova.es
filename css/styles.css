@@ -1649,6 +1649,18 @@ footer p {
     color: var(--primary);
 }
 
+.page-content a.btn-primary,
+.page-content a.btn-whatsapp,
+.page-content a.blog-channel__btn,
+.page-content a.btn-primary:hover,
+.page-content a.btn-whatsapp:hover,
+.page-content a.blog-channel__btn:hover,
+.page-content a.btn-primary:focus-visible,
+.page-content a.btn-whatsapp:focus-visible,
+.page-content a.blog-channel__btn:focus-visible {
+    color: var(--text-white);
+}
+
 .footer-socials {
     display: flex;
     justify-content: center;
